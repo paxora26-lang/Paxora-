@@ -142,25 +142,7 @@ export default function PortalEntry() {
         </div>
       </section>
 
-      {/* ── Features ── */}
-      <section id="features" className="max-w-6xl mx-auto w-full px-4 sm:px-6 pb-12 sm:pb-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-          {FEATURES.map((f) => {
-            const Icon = f.icon;
-            return (
-              <div key={f.title} className="card flex flex-col justify-between">
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-muted/70 text-foreground flex items-center justify-center mb-3">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-sm font-semibold text-foreground">{f.title}</h3>
-                  <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{f.text}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+
 
       {/* ── Footer ── */}
       <footer className="border-t border-border mt-auto safe-area-bottom">
