@@ -15,10 +15,12 @@ export function buildFilterParams(filter) {
   if (!filter || typeof filter !== 'object') return [];
   const parts = [];
   for (const [key, value] of Object.entries(filter)) {
-    if (value === undefined || value === null || value === '') continue;
+    if (value === undefined || value === null || value === '' || value === 'all') continue;
     if (typeof value === 'object' && !Array.isArray(value)) {
       if (value.$in && Array.isArray(value.$in)) {
-        const vals = value.$in.map((v) => encodeURIComponent(String(v))).join(',');
+        const validVals = value.$in.filter((v) => v !== 'all' && v !== null && v !== undefined && v !== '');
+        if (validVals.length === 0) continue;
+        const vals = validVals.map((v) => encodeURIComponent(String(v))).join(',');
         parts.push(`${key}=in.(${vals})`);
       } else if (value.$gte !== undefined) {
         parts.push(`${key}=gte.${encodeURIComponent(String(value.$gte))}`);

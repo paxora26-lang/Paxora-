@@ -23,12 +23,14 @@ function updateMemoryToken(session) {
     cachedExpiresAtMs = session.expires_at ? Number(session.expires_at) * 1000 : 0;
     try {
       sessionStorage.setItem(TOKEN_STORAGE_KEY, session.access_token);
+      localStorage.setItem(TOKEN_STORAGE_KEY, session.access_token);
     } catch { /* ignore */ }
   } else {
     cachedAccessToken = null;
     cachedExpiresAtMs = 0;
     try {
       sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
     } catch { /* ignore */ }
   }
 }
@@ -79,7 +81,7 @@ export async function getAuthAccessToken() {
         }
       } catch { /* ignore */ }
       try {
-        const stored = sessionStorage.getItem(TOKEN_STORAGE_KEY) || null;
+        const stored = sessionStorage.getItem(TOKEN_STORAGE_KEY) || localStorage.getItem(TOKEN_STORAGE_KEY) || null;
         if (stored) cachedAccessToken = stored;
         return stored;
       } catch {

@@ -288,13 +288,22 @@ function wrapEntityWithSchoolScope(entity, entityName) {
       }
 
       const isBranchScoped = BRANCH_SCOPED_ENTITIES.has(entityName);
-      const injectBranch = isBranchScoped && !!branchId;
+      const isSchoolAdmin = session?.role === 'admin' || (session?.role === 'staff' && session?.staff_role === 'vice_admin');
+      // For school admins and vice-admins, do NOT automatically inject branch_id into collection queries,
+      // because admins manage the entire school across all branches.
+      // Only inject branch_id for branch-restricted users (staff/students) when no explicit branch was filtered.
+      const shouldInjectBranch = !isSchoolAdmin && isBranchScoped && !!branchId;
 
-      const scopedFilter = (extra = {}) => ({
-        ...extra,
-        school_id: schoolId,
-        ...(injectBranch ? { branch_id: branchId } : {}),
-      });
+      const scopedFilter = (extra = {}) => {
+        const filter = { ...extra, school_id: schoolId };
+        // If extra explicitly requested all branches or empty string, remove branch_id
+        if (filter.branch_id === 'all' || filter.branch_id === '') {
+          delete filter.branch_id;
+        } else if (!filter.branch_id && shouldInjectBranch) {
+          filter.branch_id = branchId;
+        }
+        return filter;
+      };
 
       return (...args) => {
         switch (prop) {
@@ -344,7 +353,7 @@ function wrapEntityWithSchoolScope(entity, entityName) {
             })();
           case 'create': {
             const data = { ...args[0], school_id: schoolId };
-            if (injectBranch && !data.branch_id) data.branch_id = branchId;
+            if (shouldInjectBranch && !data.branch_id) data.branch_id = branchId;
             return (async () => {
               try {
                 const s = getCurrentSession();
@@ -361,7 +370,7 @@ function wrapEntityWithSchoolScope(entity, entityName) {
             const records = (args[0] || []).map(r => ({
               ...r,
               school_id: schoolId,
-              ...(injectBranch && !r.branch_id ? { branch_id: branchId } : {}),
+              ...(shouldInjectBranch && !r.branch_id ? { branch_id: branchId } : {}),
             }));
             return (async () => {
               try {
@@ -379,7 +388,7 @@ function wrapEntityWithSchoolScope(entity, entityName) {
             const updateId = args[0];
             if (!updateId) return hasBase44Backend ? original.apply(target, args) : Promise.reject(new Error('Update requires an id'));
             const { school_id, ...restUpdates } = args[1] || {};
-            const cleanUpdates = injectBranch
+            const cleanUpdates = !isSchoolAdmin && shouldInjectBranch
               ? (() => { const { branch_id, ...rest } = restUpdates; return rest; })()
               : restUpdates;
             return (async () => {
@@ -397,7 +406,7 @@ function wrapEntityWithSchoolScope(entity, entityName) {
             const filter = scopedFilter(args[0] || {});
             const setValues = args[1]?.$set || args[1] || {};
             const { school_id, ...restSet } = setValues;
-            const cleanSet = injectBranch
+            const cleanSet = !isSchoolAdmin && shouldInjectBranch
               ? (() => { const { branch_id, ...rest } = restSet; return rest; })()
               : restSet;
             return (async () => {
@@ -414,7 +423,7 @@ function wrapEntityWithSchoolScope(entity, entityName) {
           case 'bulkUpdate': {
             const items = (args[0] || []).map(r => {
               const { school_id, ...rest } = r;
-              const clean = injectBranch
+              const clean = !isSchoolAdmin && shouldInjectBranch
                 ? (() => { const { branch_id, ...rest2 } = rest; return rest2; })()
                 : rest;
               return { ...clean, school_id: schoolId };

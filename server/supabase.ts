@@ -38,7 +38,7 @@ export function createSupabaseAdminClient(): SupabaseClient | null {
 
 export function createSupabaseUserClient(accessToken: string): SupabaseClient {
   return createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    auth: { autoRefreshToken: false, persistSession: false },
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
     global: {
       headers: {
         Authorization: `Bearer ${accessToken}`,

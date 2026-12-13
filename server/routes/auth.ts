@@ -225,9 +225,9 @@ router.post('/login', authLimiter, async (req, res) => {
         }
 
         // Provision or update user in authoritative Supabase Auth
-        const existingAuthId = typeof targetUser.auth_user_id === 'string' ? targetUser.auth_user_id : null;
-        if (existingAuthId) {
-          await adminClient.auth.admin.updateUserById(existingAuthId, {
+        let effectiveAuthId = typeof targetUser.auth_user_id === 'string' ? targetUser.auth_user_id : null;
+        if (effectiveAuthId) {
+          await adminClient.auth.admin.updateUserById(effectiveAuthId, {
             password,
             app_metadata: appMetadata,
             email_confirm: true,
@@ -240,12 +240,29 @@ router.post('/login', authLimiter, async (req, res) => {
             app_metadata: appMetadata,
             user_metadata: { full_name: targetUser.full_name || normalizedId },
           });
-          if (!createErr && createdAuth?.user?.id && schoolUser?.id) {
-            void adminClient
+          if (!createErr && createdAuth?.user?.id) {
+            effectiveAuthId = createdAuth.user.id;
+          } else {
+            // Check if user was already provisioned in auth.users under authEmail
+            const { data: userList } = await adminClient.auth.admin.listUsers();
+            const existingUser = userList?.users?.find(
+              (u) => u.email?.toLowerCase() === authEmail.toLowerCase()
+            );
+            if (existingUser) {
+              effectiveAuthId = existingUser.id;
+              await adminClient.auth.admin.updateUserById(existingUser.id, {
+                password,
+                app_metadata: appMetadata,
+                email_confirm: true,
+              });
+            }
+          }
+
+          if (effectiveAuthId && schoolUser?.id) {
+            await adminClient
               .from('school_user')
-              .update({ auth_user_id: createdAuth.user.id })
-              .eq('id', schoolUser.id)
-              .then(() => {}, () => {});
+              .update({ auth_user_id: effectiveAuthId })
+              .eq('id', schoolUser.id);
           }
         }
 
@@ -259,9 +276,15 @@ router.post('/login', authLimiter, async (req, res) => {
         hasAppMetadataChanged(authSession.data.user.app_metadata as Record<string, unknown>, appMetadata)
       ) {
         // Keep app_metadata synced ONLY when authoritative claims actually changed
-        void adminClient.auth.admin
+        await adminClient.auth.admin
           .updateUserById(authSession.data.user.id, { app_metadata: appMetadata })
           .catch(() => {});
+        if (schoolUser?.id && !targetUser.auth_user_id) {
+          await adminClient
+            .from('school_user')
+            .update({ auth_user_id: authSession.data.user.id })
+            .eq('id', schoolUser.id);
+        }
       }
 
       const safeUser = {
