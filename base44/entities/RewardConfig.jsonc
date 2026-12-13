@@ -1,0 +1,164 @@
+{
+  "name": "RewardConfig",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Master switch for the entire rewards system"
+    },
+    "max_monthly_bonus": {
+      "type": "number",
+      "default": 500,
+      "description": "Maximum bonus amount a teacher can earn in a month"
+    },
+    "task_points": {
+      "type": "object",
+      "description": "Points awarded per completed task type",
+      "properties": {
+        "daily_login": {
+          "type": "number",
+          "default": 2
+        },
+        "attendance_submitted": {
+          "type": "number",
+          "default": 5
+        },
+        "lesson_note_uploaded": {
+          "type": "number",
+          "default": 10
+        },
+        "assignment_uploaded": {
+          "type": "number",
+          "default": 10
+        },
+        "student_result_uploaded": {
+          "type": "number",
+          "default": 20
+        },
+        "weekly_report_submitted": {
+          "type": "number",
+          "default": 15
+        },
+        "announcement_read": {
+          "type": "number",
+          "default": 2
+        },
+        "training_completed": {
+          "type": "number",
+          "default": 25
+        }
+      }
+    },
+    "tasks_enabled": {
+      "type": "object",
+      "description": "Enable/disable individual task types",
+      "properties": {
+        "daily_login": {
+          "type": "boolean",
+          "default": true
+        },
+        "attendance_submitted": {
+          "type": "boolean",
+          "default": true
+        },
+        "lesson_note_uploaded": {
+          "type": "boolean",
+          "default": true
+        },
+        "assignment_uploaded": {
+          "type": "boolean",
+          "default": true
+        },
+        "student_result_uploaded": {
+          "type": "boolean",
+          "default": true
+        },
+        "weekly_report_submitted": {
+          "type": "boolean",
+          "default": true
+        },
+        "announcement_read": {
+          "type": "boolean",
+          "default": true
+        },
+        "training_completed": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "bonus_levels": {
+      "type": "array",
+      "description": "Bonus tiers mapped to point ranges",
+      "items": {
+        "type": "object",
+        "properties": {
+          "min_points": {
+            "type": "number"
+          },
+          "max_points": {
+            "type": "number"
+          },
+          "amount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "min_points",
+          "max_points",
+          "amount"
+        ]
+      },
+      "default": [
+        {
+          "min_points": 0,
+          "max_points": 299,
+          "amount": 0
+        },
+        {
+          "min_points": 300,
+          "max_points": 499,
+          "amount": 100
+        },
+        {
+          "min_points": 500,
+          "max_points": 699,
+          "amount": 250
+        },
+        {
+          "min_points": 700,
+          "max_points": 899,
+          "amount": 400
+        },
+        {
+          "min_points": 900,
+          "max_points": 999999,
+          "amount": 500
+        }
+      ]
+    }
+  },
+  "required": [
+    "enabled",
+    "max_monthly_bonus"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

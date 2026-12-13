@@ -1,0 +1,104 @@
+{
+  "name": "School",
+  "type": "object",
+  "properties": {
+    "school_name": {
+      "type": "string",
+      "description": "Full name of the school"
+    },
+    "school_identifier": {
+      "type": "string",
+      "description": "Globally unique short identifier for the school (e.g. ACHS)"
+    },
+    "school_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Primary contact email for the school"
+    },
+    "school_phone": {
+      "type": "string",
+      "description": "Primary contact phone number for the school"
+    },
+    "school_address": {
+      "type": "string",
+      "description": "Physical address of the school"
+    },
+    "school_logo": {
+      "type": "string",
+      "description": "URL to the school's logo image"
+    },
+    "school_website": {
+      "type": "string",
+      "description": "School website URL (optional)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspended",
+        "disabled"
+      ],
+      "default": "active",
+      "description": "School account status on the platform"
+    },
+    "has_branches": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the school operates multiple branches"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "none",
+        "plan_a",
+        "plan_b"
+      ],
+      "default": "none",
+      "description": "Subscription plan for the school"
+    },
+    "subscription_start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Start date of the current subscription period"
+    },
+    "subscription_expiry_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Expiry date of the current subscription period"
+    },
+    "max_students": {
+      "type": "number",
+      "default": 500,
+      "description": "Maximum number of students allowed for this school"
+    },
+    "max_staff": {
+      "type": "number",
+      "default": 50,
+      "description": "Maximum number of staff allowed for this school"
+    },
+    "max_parents": {
+      "type": "number",
+      "default": 1000,
+      "description": "Maximum number of parents allowed for this school"
+    },
+    "max_branches": {
+      "type": "number",
+      "default": 1,
+      "description": "Maximum number of branches allowed for this school"
+    },
+    "admin_user_id": {
+      "type": "string",
+      "description": "ID of the SchoolUser record that is the school administrator"
+    }
+  },
+  "required": [
+    "school_name",
+    "school_identifier"
+  ],
+  "rls": {
+    "create": null,
+    "read": null,
+    "update": null,
+    "delete": null
+  }
+}

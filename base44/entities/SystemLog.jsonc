@@ -1,0 +1,58 @@
+{
+  "name": "SystemLog",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "error",
+        "warning",
+        "info"
+      ],
+      "description": "Log severity level"
+    },
+    "source": {
+      "type": "string",
+      "description": "Component or page that generated the log"
+    },
+    "message": {
+      "type": "string",
+      "description": "Human-readable error/event message"
+    },
+    "details": {
+      "type": "string",
+      "description": "Additional technical details or stack trace"
+    },
+    "user_role": {
+      "type": "string",
+      "description": "Role of the user when error occurred"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user when error occurred"
+    }
+  },
+  "required": [
+    "level",
+    "source",
+    "message"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

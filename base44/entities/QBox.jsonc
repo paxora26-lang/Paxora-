@@ -1,0 +1,80 @@
+{
+  "name": "QBox",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Question bank/quiz title"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Subject name"
+    },
+    "class_id": {
+      "type": "string",
+      "description": "Reference to Class.id"
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "Primary",
+        "Junior Secondary",
+        "Senior Secondary",
+        "All"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Past Questions",
+        "Quiz",
+        "Practice Test",
+        "Exam Questions"
+      ],
+      "default": "Past Questions"
+    },
+    "questions": {
+      "type": "array",
+      "description": "Array of question objects [{question, options, answer, explanation}]",
+      "items": {
+        "type": "object"
+      }
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Uploaded PDF if applicable"
+    },
+    "created_by_id": {
+      "type": "string"
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "is_published": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "subject"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "name": "countStudentsBySchool",
+  "entry": "entry.ts"
+}

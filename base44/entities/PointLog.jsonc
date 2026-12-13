@@ -1,0 +1,70 @@
+{
+  "name": "PointLog",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "staff_user_id": {
+      "type": "string",
+      "description": "SchoolUser.id of the teacher"
+    },
+    "staff_name": {
+      "type": "string",
+      "description": "Teacher full name for display"
+    },
+    "action_type": {
+      "type": "string",
+      "enum": [
+        "award",
+        "admin_add",
+        "admin_deduct",
+        "reset"
+      ],
+      "description": "Type of point transaction"
+    },
+    "task_type": {
+      "type": "string",
+      "description": "Task type or adjustment category"
+    },
+    "points": {
+      "type": "number",
+      "description": "Points in this transaction (positive or negative)"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Description of the transaction"
+    },
+    "performed_by": {
+      "type": "string",
+      "description": "User ID who performed the action"
+    },
+    "performed_by_name": {
+      "type": "string",
+      "description": "Name of the user who performed the action"
+    },
+    "month_key": {
+      "type": "string",
+      "description": "Month key YYYY-MM for monthly grouping"
+    }
+  },
+  "required": [
+    "staff_user_id",
+    "points"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

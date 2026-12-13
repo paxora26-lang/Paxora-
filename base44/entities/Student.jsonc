@@ -1,0 +1,90 @@
+{
+  "name": "Student",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Reference to SchoolUser.id"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Student full name"
+    },
+    "admission_number": {
+      "type": "string",
+      "description": "Unique admission number"
+    },
+    "class_id": {
+      "type": "string",
+      "description": "Reference to Class.id"
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "Primary",
+        "Junior Secondary",
+        "Senior Secondary"
+      ],
+      "description": "School section"
+    },
+    "branch_id": {
+      "type": "string",
+      "description": "Reference to Branch.id \u2014 the branch this student belongs to"
+    },
+    "department_id": {
+      "type": "string",
+      "description": "Reference to Department.id (optional, for Senior Secondary students)"
+    },
+    "email": {
+      "type": "string",
+      "description": "Student/parent email for notifications"
+    },
+    "gmail": {
+      "type": "string",
+      "description": "Student Gmail address (must end with @gmail.com) \u2014 used by the message platform to send email notifications. Separate from the login email."
+    },
+    "passport_url": {
+      "type": "string",
+      "description": "Student passport photograph URL (max 700KB)"
+    },
+    "enrollment_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "graduated",
+        "archived"
+      ],
+      "default": "active",
+      "description": "Enrollment lifecycle. active = currently enrolled; graduated = completed SS3 (terminal class); archived = manually archived. Graduated/archived students are excluded from the default active list but their historical scores/results are preserved."
+    },
+    "graduated_session": {
+      "type": "string",
+      "description": "Academic session in which the student graduated (e.g. 2025/2026). Set when enrollment_status becomes graduated."
+    }
+  },
+  "required": [
+    "user_id",
+    "full_name",
+    "admission_number",
+    "class_id",
+    "section"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

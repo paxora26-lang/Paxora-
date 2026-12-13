@@ -1,0 +1,4 @@
+{
+  "name": "loadTest",
+  "entry": "entry.ts"
+}

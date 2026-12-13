@@ -1,0 +1,94 @@
+{
+  "name": "CbtExam",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Exam or assignment title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Instructions or description"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "exam",
+        "assignment",
+        "quiz"
+      ],
+      "default": "exam",
+      "description": "Type of CBT"
+    },
+    "class_id": {
+      "type": "string",
+      "description": "Reference to Class.id - which class this is assigned to"
+    },
+    "session": {
+      "type": "string",
+      "description": "Academic session e.g. 2024/2025"
+    },
+    "term": {
+      "type": "string",
+      "enum": [
+        "First Term",
+        "Second Term",
+        "Third Term"
+      ],
+      "description": "Academic term"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Subject name"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "default": 30,
+      "description": "Time limit in minutes"
+    },
+    "questions": {
+      "type": "array",
+      "description": "Array of question objects [{question, options:[{text,isCorrect}], type:'mcq'|'theory'}]",
+      "items": {
+        "type": "object"
+      }
+    },
+    "is_published": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether students can see and take this exam"
+    },
+    "created_by_id": {
+      "type": "string",
+      "description": "StaffMember.id or admin who created it"
+    },
+    "created_by_name": {
+      "type": "string",
+      "description": "Name of creator"
+    }
+  },
+  "required": [
+    "title",
+    "class_id",
+    "session",
+    "term"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

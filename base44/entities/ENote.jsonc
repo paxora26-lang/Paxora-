@@ -1,0 +1,71 @@
+{
+  "name": "ENote",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Note title"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Subject name"
+    },
+    "class_id": {
+      "type": "string",
+      "description": "Reference to Class.id"
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "Primary",
+        "Junior Secondary",
+        "Senior Secondary",
+        "All"
+      ],
+      "description": "Target section"
+    },
+    "content": {
+      "type": "string",
+      "description": "Note body (text/markdown)"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Uploaded file URL (PDF/image)"
+    },
+    "created_by_id": {
+      "type": "string",
+      "description": "StaffMember.id or admin"
+    },
+    "created_by_name": {
+      "type": "string",
+      "description": "Name of uploader"
+    },
+    "is_published": {
+      "type": "boolean",
+      "default": true,
+      "description": "Visible to students"
+    }
+  },
+  "required": [
+    "title",
+    "subject"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

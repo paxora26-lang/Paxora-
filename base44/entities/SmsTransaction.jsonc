@@ -1,0 +1,123 @@
+{
+  "name": "SmsTransaction",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID \u2014 tenant isolation key"
+    },
+    "school_identifier": {
+      "type": "string",
+      "description": "School short identifier (denormalized)"
+    },
+    "school_name": {
+      "type": "string",
+      "description": "School name (denormalized)"
+    },
+    "transaction_type": {
+      "type": "string",
+      "enum": [
+        "allocation",
+        "usage"
+      ],
+      "description": "allocation = credit added by superadmin; usage = \u20a66 deducted on a successful SMS"
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "Base44 SuperAgent ID that sent the SMS (usage only)"
+    },
+    "agent_name": {
+      "type": "string",
+      "description": "Display name of the school's SuperAgent (usage only)"
+    },
+    "recipient": {
+      "type": "string",
+      "description": "Recipient phone number (usage)"
+    },
+    "recipient_name": {
+      "type": "string",
+      "description": "Recipient display name"
+    },
+    "recipient_role": {
+      "type": "string",
+      "enum": [
+        "parent",
+        "staff",
+        "student",
+        "admin"
+      ],
+      "description": "Recipient role"
+    },
+    "message_type": {
+      "type": "string",
+      "description": "Notification type (fee_reminder, attendance_alert, result_notification, etc.)"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Message subject"
+    },
+    "body": {
+      "type": "string",
+      "description": "Message content that was sent"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount in Naira \u2014 allocated credit (allocation) or \u20a66 deducted (usage)"
+    },
+    "previous_balance": {
+      "type": "number",
+      "description": "SMS balance before this transaction (\u20a6)"
+    },
+    "new_balance": {
+      "type": "number",
+      "description": "SMS balance after this transaction (\u20a6)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "allocated",
+        "sent",
+        "delivered",
+        "failed"
+      ],
+      "default": "sent",
+      "description": "Delivery / sending status"
+    },
+    "related_job_id": {
+      "type": "string",
+      "description": "NotificationJob.id that triggered this SMS (usage only)"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error details if delivery failed"
+    },
+    "allocated_by": {
+      "type": "string",
+      "description": "Superadmin name (allocation only)"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the SMS was sent / credit was allocated"
+    }
+  },
+  "required": [
+    "school_id",
+    "transaction_type",
+    "amount"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

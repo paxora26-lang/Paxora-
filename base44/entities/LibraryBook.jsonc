@@ -1,0 +1,84 @@
+{
+  "name": "LibraryBook",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Book title"
+    },
+    "author": {
+      "type": "string",
+      "description": "Author name(s)"
+    },
+    "isbn": {
+      "type": "string",
+      "description": "ISBN number"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Subject/category"
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "Primary",
+        "Junior Secondary",
+        "Senior Secondary",
+        "General",
+        "Staff"
+      ],
+      "description": "Who this book is for"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Physical",
+        "Digital"
+      ],
+      "default": "Physical"
+    },
+    "total_copies": {
+      "type": "number",
+      "default": 1,
+      "description": "Total copies in library"
+    },
+    "available_copies": {
+      "type": "number",
+      "default": 1,
+      "description": "Copies currently available"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Digital book URL if digital"
+    },
+    "cover_url": {
+      "type": "string",
+      "description": "Cover image URL"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "author"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

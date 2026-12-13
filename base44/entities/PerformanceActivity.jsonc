@@ -1,0 +1,81 @@
+{
+  "name": "PerformanceActivity",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "staff_user_id": {
+      "type": "string",
+      "description": "SchoolUser.id of the teacher"
+    },
+    "staff_name": {
+      "type": "string",
+      "description": "Teacher full name for display"
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "daily_login",
+        "attendance_submitted",
+        "lesson_note_uploaded",
+        "assignment_uploaded",
+        "student_result_uploaded",
+        "weekly_report_submitted",
+        "announcement_read",
+        "training_completed",
+        "admin_bonus"
+      ],
+      "description": "Type of task completed"
+    },
+    "task_name": {
+      "type": "string",
+      "description": "Human-readable task name"
+    },
+    "reference_id": {
+      "type": "string",
+      "description": "Unique reference to prevent duplicate awards (e.g. class_id:date)"
+    },
+    "points": {
+      "type": "number",
+      "description": "Points awarded for this activity"
+    },
+    "task_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the task was completed (YYYY-MM-DD)"
+    },
+    "month_key": {
+      "type": "string",
+      "description": "Month key YYYY-MM for monthly grouping"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed"
+      ],
+      "default": "completed"
+    }
+  },
+  "required": [
+    "staff_user_id",
+    "task_type",
+    "points",
+    "task_date"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

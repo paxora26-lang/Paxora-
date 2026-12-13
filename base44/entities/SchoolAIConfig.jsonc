@@ -1,0 +1,237 @@
+{
+  "name": "SchoolAIConfig",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID \u2014 tenant isolation key. Auto-injected by the data proxy for school-scoped access."
+    },
+    "school_identifier": {
+      "type": "string",
+      "description": "School short identifier (e.g. ACHS) \u2014 denormalized for display"
+    },
+    "school_name": {
+      "type": "string",
+      "description": "School name \u2014 denormalized for display"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "none",
+        "plan_a",
+        "plan_b"
+      ],
+      "default": "none",
+      "description": "Subscription plan. AI is ONLY available on plan_b. Plan A schools have AI forcibly disabled by the aiPlatform backend function."
+    },
+    "ai_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Master AI switch. Auto-forced to false for Plan A schools."
+    },
+    "agent_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the school's dedicated AI agent is active"
+    },
+    "agent_name": {
+      "type": "string",
+      "description": "Display name for the school's AI agent"
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "Base44 SuperAgent ID \u2014 assigned when the agent is created"
+    },
+    "gmail_connector_id": {
+      "type": "string",
+      "description": "Workspace Gmail connector ID (BYO_SHARED) for this school's dedicated Gmail. Used by gmailStatus to check connection status. When empty, the school's external SuperAgent owns the Gmail connection \u2014 gmail_connected and gmail_address are set manually to reflect the agent's Gmail."
+    },
+    "gmail_connected": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the school's Gmail is connected (either via a Base44 workspace connector or via the external SuperAgent). Written back by gmailStatus for connector-based schools; set manually for schools whose external SuperAgent owns the Gmail."
+    },
+    "gmail_address": {
+      "type": "string",
+      "description": "The connected Gmail email address for this school. Written back by gmailStatus after resolving the OAuth userinfo (Base44 connector) or set manually for schools whose external SuperAgent owns the Gmail connection. Displayed in the admin and SuperAdmin portals."
+    },
+    "external_agent_api_key": {
+      "type": "string",
+      "description": "API key for the school's external SuperAgent (e.g. PHC ORIGINAL). Used by Base44 backend functions to authenticate API calls to the external agent and retrieve data shared there. Stored per-school for isolation and also mirrored in secrets (e.g. PHC_AGENT_API_KEY)."
+    },
+    "external_agent_url": {
+      "type": "string",
+      "description": "Base44 app URL (e.g. https://paxoraeduportal.base44.app) that the external SuperAgent should call to send data back to this app. Stored per-school so each school's agent knows where to push results."
+    },
+    "httpsms_api_key": {
+      "type": "string",
+      "description": "Per-school HttpSMS (httpsms.com) API key. The school's dedicated SuperAgent reads this to send SMS via the school's own Android phone gateway. Set by the SuperAdmin when enabling AI for the school."
+    },
+    "httpsms_from_number": {
+      "type": "string",
+      "description": "Per-school HttpSMS sender number (the Android phone SIM number) in international format e.g. +2348012345678. The school's SuperAgent reads this as the 'from' field for every SMS it sends."
+    },
+    "scan_interval": {
+      "type": "number",
+      "default": 60,
+      "description": "Scan interval in minutes"
+    },
+    "next_scan": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Next scheduled scan time"
+    },
+    "last_scan": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last scan execution time"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "Africa/Lagos",
+      "description": "School timezone for scheduling"
+    },
+    "attendance_ai": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable attendance scanning AI module"
+    },
+    "finance_ai": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable outstanding fee scanning AI module"
+    },
+    "result_ai": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable result notification AI module"
+    },
+    "library_ai": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable library reminder AI module"
+    },
+    "behaviour_ai": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable behaviour monitoring AI module"
+    },
+    "inventory_ai": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable inventory alert AI module"
+    },
+    "reward_ai": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable performance reward AI module"
+    },
+    "email_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow AI to send email notifications"
+    },
+    "sms_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow AI to send SMS notifications"
+    },
+    "whatsapp_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow AI to send WhatsApp notifications"
+    },
+    "allowed_sending_start_time": {
+      "type": "string",
+      "default": "08:00",
+      "description": "Earliest time messages can be sent (HH:mm 24h)"
+    },
+    "allowed_sending_end_time": {
+      "type": "string",
+      "default": "18:00",
+      "description": "Latest time messages can be sent (HH:mm 24h)"
+    },
+    "retry_limit": {
+      "type": "number",
+      "default": 3,
+      "description": "Maximum retry attempts for failed notifications"
+    },
+    "max_messages_per_batch": {
+      "type": "number",
+      "default": 50,
+      "description": "Maximum messages processed per batch"
+    },
+    "can_read_students": {
+      "type": "boolean",
+      "default": true,
+      "description": "AI permission: read student records"
+    },
+    "can_read_attendance": {
+      "type": "boolean",
+      "default": true,
+      "description": "AI permission: read attendance records"
+    },
+    "can_read_finance": {
+      "type": "boolean",
+      "default": true,
+      "description": "AI permission: read finance/fee records"
+    },
+    "can_read_results": {
+      "type": "boolean",
+      "default": true,
+      "description": "AI permission: read result records"
+    },
+    "can_read_parents": {
+      "type": "boolean",
+      "default": true,
+      "description": "AI permission: read parent records"
+    },
+    "can_read_staff": {
+      "type": "boolean",
+      "default": true,
+      "description": "AI permission: read staff records"
+    },
+    "can_generate_reports": {
+      "type": "boolean",
+      "default": true,
+      "description": "AI permission: generate reports"
+    },
+    "can_queue_notifications": {
+      "type": "boolean",
+      "default": true,
+      "description": "AI permission: queue notification messages"
+    },
+    "can_send_email": {
+      "type": "boolean",
+      "default": true,
+      "description": "AI permission: send emails"
+    },
+    "can_send_sms": {
+      "type": "boolean",
+      "default": false,
+      "description": "AI permission: send SMS"
+    },
+    "can_update_job_status": {
+      "type": "boolean",
+      "default": true,
+      "description": "AI permission: update job status"
+    }
+  },
+  "required": [
+    "school_id"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

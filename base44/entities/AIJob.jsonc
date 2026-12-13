@@ -1,0 +1,99 @@
+{
+  "name": "AIJob",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID \u2014 tenant isolation key. Every job is locked to exactly one school."
+    },
+    "branch_id": {
+      "type": "string",
+      "description": "Optional branch scope for branch-specific jobs"
+    },
+    "job_type": {
+      "type": "string",
+      "enum": [
+        "attendance_scan",
+        "outstanding_fee_scan",
+        "result_notification",
+        "library_reminder",
+        "birthday_reminder",
+        "performance_reward",
+        "behaviour_monitoring",
+        "subscription_reminder",
+        "inventory_alert",
+        "message_generation"
+      ],
+      "description": "Type of AI task this job represents"
+    },
+    "priority": {
+      "type": "number",
+      "default": 5,
+      "description": "Priority 1 (highest) to 10 (lowest)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "completed",
+        "failed",
+        "retrying",
+        "cancelled"
+      ],
+      "default": "pending",
+      "description": "Current job status in the queue"
+    },
+    "created_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the job was created"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the job should run"
+    },
+    "started_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the job started executing"
+    },
+    "completed_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the job finished (completed, failed, or cancelled)"
+    },
+    "retry_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of retry attempts so far"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error details if the job failed"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Job-specific data (e.g. student_id, class_id, date range)"
+    }
+  },
+  "required": [
+    "school_id",
+    "job_type"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

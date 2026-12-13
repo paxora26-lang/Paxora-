@@ -1,0 +1,60 @@
+{
+  "name": "Subject",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Subject name"
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "Primary",
+        "Junior Secondary",
+        "Senior Secondary",
+        "All Secondary",
+        "Both"
+      ],
+      "description": "Which section this subject applies to. 'Both' = Primary + all Secondary. 'All Secondary' = Junior + Senior Secondary."
+    },
+    "department_id": {
+      "type": "string",
+      "description": "Reference to a single Department.id (legacy). Prefer department_ids for multi-department subjects. If department_ids is empty and this is set, the subject is scoped to this one department."
+    },
+    "department_ids": {
+      "type": "array",
+      "description": "Departments this subject is available to. Empty = general subject (all departments). Populated = only students in these departments are eligible. A subject can belong to multiple departments (e.g. available to both Science and Arts).",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether subject is active"
+    }
+  },
+  "required": [
+    "name",
+    "section"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

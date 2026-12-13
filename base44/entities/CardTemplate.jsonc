@@ -1,0 +1,91 @@
+{
+  "name": "CardTemplate",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Template name"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "id_card_student",
+        "id_card_staff",
+        "certificate_achievement",
+        "certificate_best_student",
+        "testimonial",
+        "award"
+      ],
+      "description": "Template type"
+    },
+    "bg_color": {
+      "type": "string",
+      "default": "#1a3c6e",
+      "description": "Background color hex"
+    },
+    "accent_color": {
+      "type": "string",
+      "default": "#f5a623",
+      "description": "Accent color hex"
+    },
+    "text_color": {
+      "type": "string",
+      "default": "#ffffff",
+      "description": "Primary text color"
+    },
+    "header_text": {
+      "type": "string",
+      "description": "Header/school name override"
+    },
+    "footer_text": {
+      "type": "string",
+      "description": "Footer text e.g. signature label"
+    },
+    "show_logo": {
+      "type": "boolean",
+      "default": true
+    },
+    "show_passport": {
+      "type": "boolean",
+      "default": true
+    },
+    "show_barcode": {
+      "type": "boolean",
+      "default": false
+    },
+    "custom_fields": {
+      "type": "array",
+      "description": "Extra fields [{label, field_key}]",
+      "items": {
+        "type": "object"
+      }
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false,
+      "description": "Mark as default for its type"
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

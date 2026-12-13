@@ -1,0 +1,68 @@
+{
+  "name": "LoginLog",
+  "type": "object",
+  "properties": {
+    "user_login_id": {
+      "type": "string",
+      "description": "Login ID used (email or admission number)"
+    },
+    "user_role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "staff",
+        "student",
+        "parent",
+        "superadmin",
+        "unknown"
+      ],
+      "description": "Role of the user at login time"
+    },
+    "school_id": {
+      "type": "string",
+      "description": "School ID the user belongs to (null for superadmin)"
+    },
+    "branch_id": {
+      "type": "string",
+      "description": "Branch ID if applicable (null for admin/parent/superadmin)"
+    },
+    "login_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp of login attempt"
+    },
+    "logout_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp of logout (updated when user logs out)"
+    },
+    "user_agent": {
+      "type": "string",
+      "description": "Browser/device user agent string"
+    },
+    "login_status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failed"
+      ],
+      "description": "Whether the login succeeded or failed"
+    },
+    "failure_reason": {
+      "type": "string",
+      "description": "Reason for failure if login_status is failed"
+    }
+  },
+  "required": [
+    "user_login_id",
+    "user_role",
+    "login_time",
+    "login_status"
+  ],
+  "rls": {
+    "create": null,
+    "read": null,
+    "update": null,
+    "delete": null
+  }
+}

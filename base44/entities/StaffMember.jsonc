@@ -1,0 +1,53 @@
+{
+  "name": "StaffMember",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Reference to SchoolUser.id"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Staff member full name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Staff email address (used as login_id)"
+    },
+    "gmail": {
+      "type": "string",
+      "description": "Staff Gmail address (must end with @gmail.com) \u2014 used by the message platform to send email notifications. Separate from the login email."
+    },
+    "department_id": {
+      "type": "string",
+      "description": "Reference to Department.id"
+    },
+    "branch_id": {
+      "type": "string",
+      "description": "Reference to Branch.id \u2014 the branch this staff member belongs to (optional)"
+    }
+  },
+  "required": [
+    "user_id",
+    "full_name",
+    "email"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

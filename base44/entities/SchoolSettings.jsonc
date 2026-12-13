@@ -1,0 +1,197 @@
+{
+  "name": "SchoolSettings",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "school_name": {
+      "type": "string",
+      "description": "School name"
+    },
+    "school_logo": {
+      "type": "string",
+      "description": "Logo URL"
+    },
+    "school_signature_url": {
+      "type": "string",
+      "description": "URL of the uploaded principal/authorized signature image (JPEG/JPG). Displayed in the report card signature area."
+    },
+    "school_stamp_url": {
+      "type": "string",
+      "description": "URL of the uploaded official school stamp/seal image (JPEG/JPG). Displayed near the signature on report cards."
+    },
+    "principal_name": {
+      "type": "string",
+      "description": "Principal's full name"
+    },
+    "theme_color": {
+      "type": "string",
+      "default": "#1a3c6e",
+      "description": "Primary brand/theme color (hex) applied app-wide"
+    },
+    "theme_secondary_color": {
+      "type": "string",
+      "default": "#f5a623",
+      "description": "Secondary accent color (hex) applied app-wide"
+    },
+    "ca1_max": {
+      "type": "number",
+      "default": 10,
+      "description": "Max score for CA1/Test1"
+    },
+    "ca2_max": {
+      "type": "number",
+      "default": 20,
+      "description": "Max score for CA2/Test2"
+    },
+    "assignment_max": {
+      "type": "number",
+      "default": 10,
+      "description": "Max score for Assignment"
+    },
+    "exam_max": {
+      "type": "number",
+      "default": 60,
+      "description": "Max score for Exam"
+    },
+    "primary_template": {
+      "type": "string",
+      "enum": [
+        "classic",
+        "modern",
+        "minimal"
+      ],
+      "default": "classic",
+      "description": "Result template for primary section"
+    },
+    "secondary_template": {
+      "type": "string",
+      "enum": [
+        "classic",
+        "modern",
+        "minimal"
+      ],
+      "default": "modern",
+      "description": "Result template for secondary section"
+    },
+    "primary_result_mode": {
+      "type": "string",
+      "enum": [
+        "average",
+        "position"
+      ],
+      "default": "average",
+      "description": "Result mode for primary section"
+    },
+    "secondary_result_mode": {
+      "type": "string",
+      "enum": [
+        "average",
+        "position",
+        "cgpa"
+      ],
+      "default": "position",
+      "description": "Result mode for secondary section"
+    },
+    "primary_show_position": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show position in primary results"
+    },
+    "result_visibility": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether students can view results"
+    },
+    "grading_scale": {
+      "type": "array",
+      "description": "Custom grading scale [{min, max, grade, remark}]",
+      "items": {
+        "type": "object"
+      }
+    },
+    "next_term_fees": {
+      "type": "string",
+      "description": "Next term school fees \u2014 can include words and numbers e.g. 'Fifty Thousand Naira (\u20a650,000)'"
+    },
+    "resumption_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Global next term resumption date shown on all result sheets"
+    },
+    "ranking_overall_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether overall class ranking is calculated and shown on report sheets."
+    },
+    "ranking_department_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether department/arm ranking is calculated and shown on report sheets."
+    },
+    "ranking_subject_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether per-subject position is calculated and shown as a column on report sheets."
+    },
+    "ranking_min_completion_pct": {
+      "type": "number",
+      "default": 0,
+      "description": "Minimum percentage of a student's eligible subjects that must have scores before the student receives a ranking."
+    },
+    "ranking_tie_method": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "dense",
+        "modified"
+      ],
+      "default": "standard",
+      "description": "How to assign positions when students tie."
+    },
+    "report_show_department_position": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the department position row appears on report sheets."
+    },
+    "report_show_subject_position": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the subject position column appears on report sheets."
+    },
+    "bank_name": {
+      "type": "string",
+      "description": "School bank name (for fee payments) \u2014 chosen from the supported bank list."
+    },
+    "account_name": {
+      "type": "string",
+      "description": "School bank account name (for fee payments)."
+    },
+    "account_number": {
+      "type": "string",
+      "description": "School bank account number (for fee payments)."
+    },
+    "show_bank_details": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, the school bank account is displayed on the parent and student portals for fee payments."
+    }
+  },
+  "required": [],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

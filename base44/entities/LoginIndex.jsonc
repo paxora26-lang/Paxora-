@@ -1,0 +1,66 @@
+{
+  "name": "LoginIndex",
+  "type": "object",
+  "properties": {
+    "login_id": {
+      "type": "string",
+      "description": "Globally unique login identifier (email or admission number, stored lowercase). Maps a login_id to its school_id WITHOUT exposing password hashes. Open read for cross-school login routing."
+    },
+    "school_id": {
+      "type": "string",
+      "description": "School ID for this login \u2014 used to stamp school_id on the Base44 User before querying the RLS-protected LoginCredential entity."
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "staff",
+        "student",
+        "parent"
+      ],
+      "description": "User role (denormalized for pre-login validation and routing)"
+    },
+    "account_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "suspended",
+        "disabled"
+      ],
+      "default": "active",
+      "description": "Account status (denormalized for pre-login validation \u2014 avoids reading password hash if suspended)"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "User full name (denormalized from SchoolUser so client-side login can return it without an RLS-protected SchoolUser read)"
+    },
+    "staff_role": {
+      "type": "string",
+      "enum": [
+        "teacher",
+        "vice_admin",
+        "class_teacher",
+        "subject_teacher",
+        "account_officer",
+        "receptionist",
+        "librarian",
+        "inventory_officer"
+      ],
+      "description": "Staff sub-role (denormalized from SchoolUser for staff portal routing)"
+    },
+    "branch_id": {
+      "type": "string",
+      "description": "Branch ID for staff/students (denormalized from StaffMember/Student). Null for admins/parents."
+    },
+    "has_branches": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this school has multi-branch enabled (denormalized from the admin SchoolUser). Applies school-wide."
+    }
+  },
+  "required": [
+    "login_id",
+    "school_id"
+  ]
+}

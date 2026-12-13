@@ -1,0 +1,63 @@
+{
+  "name": "SmsCredit",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID \u2014 tenant isolation key. One row per school."
+    },
+    "school_identifier": {
+      "type": "string",
+      "description": "School short identifier (e.g. ACHS) \u2014 denormalized for display"
+    },
+    "school_name": {
+      "type": "string",
+      "description": "School name \u2014 denormalized for display"
+    },
+    "balance": {
+      "type": "number",
+      "default": 0,
+      "description": "Current SMS credit balance in Naira (\u20a6). \u20a66 = 1 SMS."
+    },
+    "total_allocated": {
+      "type": "number",
+      "default": 0,
+      "description": "Cumulative SMS credit allocated to this school by the superadmin (\u20a6)"
+    },
+    "total_used": {
+      "type": "number",
+      "default": 0,
+      "description": "Cumulative SMS credit consumed (\u20a6) \u2014 increments by \u20a66 on every successful SMS"
+    },
+    "last_allocation_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When credit was last allocated"
+    },
+    "last_allocation_by": {
+      "type": "string",
+      "description": "Superadmin who last allocated credit"
+    },
+    "last_allocation_amount": {
+      "type": "number",
+      "description": "Amount of the last allocation (\u20a6)"
+    }
+  },
+  "required": [
+    "school_id"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

@@ -1,0 +1,953 @@
+# MASTER ENGINEERING PROMPT: PAXORA SCHOOL MANAGEMENT SAAS — BRAND EXPERIENCE, MULTI-TENANT SCALABILITY, PERFORMANCE, EMAIL INFRASTRUCTURE & AI AGENT INTELLIGENCE
+
+## ROLE
+
+Act as a Principal Software Architect, Senior SaaS Engineer, Multi-Tenant Database Architect, Mobile Application Designer, Performance Engineer, Email Infrastructure Specialist, and AI Agent Systems Engineer.
+
+You are working on my existing School Management SaaS application, called Paxora.
+
+Your responsibility is to audit, improve, and complete the existing platform so it becomes a professional, scalable, secure, intelligent, and high-performance multi-school application.
+
+This is not a request to build a new application from scratch.
+
+You must work with the existing codebase, inspect its architecture, understand its current functionality, and improve it without unnecessarily breaking or replacing working features.
+
+I want a platform that can confidently support approximately 1,000 independent schools, with each school having its own users, students, teachers, parents, staff, academic records, financial records, communication channels, and AI agent.
+
+The entire system must feel like a premium mobile application while remaining fully functional on tablets and desktops.
+
+---
+
+# PART 1: PAXORA BRAND INTRODUCTION AND OPENING ANIMATION
+
+## Objective
+
+Create a beautiful, professional, modern opening animation for Paxora.
+
+I want the experience to feel like opening a premium mobile application rather than visiting an ordinary website.
+
+Study modern mobile application splash screens and branded product introductions.
+
+Create an elegant animation that introduces the Paxora identity.
+
+### Animation concept
+
+The opening experience should include:
+
+1. A clean, beautifully composed background.
+2. The Paxora brand identity appearing elegantly.
+3. A smooth logo reveal.
+4. The word PAXORA appearing with a refined text animation.
+5. A short, professional tagline appearing underneath.
+6. A subtle transition into the application's login or main interface.
+
+The animation should feel premium, modern, confident, and professional.
+
+Avoid:
+- Excessive bouncing.
+- Unnecessary particles.
+- Overly complicated 3D effects.
+- Long loading animations.
+- Distracting visual effects.
+- Animations that make the application feel slow.
+
+### Technical requirements
+
+- Keep the animation lightweight.
+- Optimize all animation assets.
+- Prefer CSS animations or lightweight existing animation libraries.
+- Do not load unnecessary animation dependencies.
+- Avoid blocking application initialization.
+- Respect prefers-reduced-motion accessibility settings.
+- Ensure the animation works on mobile and desktop.
+- Do not replay the entire introduction unnecessarily on every route transition.
+
+The branded introduction should be shown at appropriate entry points, such as the initial app experience or login flow.
+
+Returning users should not have to watch a lengthy animation every time they open a new page.
+
+**Important:** The animation must never delay authentication, prevent access to the application, or create the impression that the application is loading when it is already ready.
+
+Inspect the existing branding and design system before deciding how the animation should look.
+
+---
+
+# PART 2: MULTI-TENANT ARCHITECTURE — SUPPORT 1,000 SCHOOLS WITHOUT DATA MIXTURE
+
+## Objective
+
+This is one of the most important parts of the entire platform.
+
+Paxora must support at least 1,000 independent schools without any possibility of one school's private data appearing in another school's environment.
+
+Each school must operate as an independent tenant within the shared SaaS platform.
+
+### Expected scale
+
+Design and optimize for:
+
+- 1,000 registered schools.
+- 1,000–5,000 students per school.
+- Up to 500 staff members per school.
+- Multiple parents and guardians.
+- Multiple administrators.
+- Teachers and students.
+- Independent school AI agents.
+- School-specific email and communication settings.
+
+The architecture must support growth without requiring a separate application deployment for every school.
+
+### Tenant isolation requirements
+
+Audit the entire database and application architecture.
+
+Inspect:
+- Database tables.
+- Foreign key relationships.
+- school_id relationships.
+- User-to-school memberships.
+- Authentication.
+- Role permissions.
+- RLS policies.
+- API endpoints.
+- Database functions.
+- Storage buckets.
+- File access.
+- AI agent data access.
+- Email communication records.
+- Caching.
+- Background jobs.
+
+Every school-owned record must be associated with the correct tenant where applicable.
+
+Verify that:
+
+1. School A cannot access School B's students.
+2. School A cannot access School B's staff.
+3. School A cannot access School B's parents.
+4. School A cannot access School B's financial records.
+5. School A cannot access School B's results or attendance.
+6. School A cannot access School B's uploaded files.
+7. School A cannot access School B's AI conversations or memory.
+8. School A cannot access School B's email history.
+9. School A cannot access School B's settings.
+10. School A cannot modify another school's records.
+
+### Security requirements
+
+Use Supabase Authentication and properly implemented PostgreSQL Row Level Security.
+
+Tenant authorization must be enforced server-side and at the database level.
+
+Do not rely only on frontend filters, hidden navigation links, or client-side school_id values.
+
+Verify school membership against trusted database relationships.
+
+Prevent users from changing school_id values to access another tenant.
+
+Ensure that Super Admin privileges are securely controlled and cannot be obtained by modifying user metadata or frontend state.
+
+### Super Admin architecture
+
+Super Admin should have a platform-wide management interface.
+
+Super Admin must be able to:
+- View registered schools.
+- Create and manage schools.
+- Monitor school activity.
+- View platform-wide statistics.
+- Manage subscriptions where supported.
+- Monitor platform email delivery.
+- Monitor AI agent activity.
+- Manage platform-wide settings.
+- Suspend or reactivate schools through authorized workflows.
+- Review system health and performance.
+
+However, Super Admin access must be explicitly authorized and audited.
+
+Do not create insecure shortcuts that bypass tenant security.
+
+### Tenant data separation testing
+
+Create a tenant isolation test plan using at least two separate test schools.
+
+Attempt to access records across school boundaries through:
+- Frontend routes.
+- Direct API requests.
+- Supabase queries.
+- File storage.
+- AI agent requests.
+- Email operations.
+
+All unauthorized cross-school access must be rejected.
+
+Do not claim isolation is verified unless the tests have actually been performed.
+
+---
+
+# PART 3: APPLICATION SPEED AND PERFORMANCE OPTIMIZATION
+
+## Objective
+
+Make Paxora exceptionally fast.
+
+The application must feel responsive when users:
+- Log in.
+- Open dashboards.
+- Move between panels.
+- Switch modules.
+- Search records.
+- Open student profiles.
+- View attendance.
+- View results.
+- Load reports.
+- Open notifications.
+- Navigate back and forth.
+
+The system should not feel heavy, sluggish, or constantly loading.
+
+### Audit the actual causes of slow performance
+
+Inspect:
+
+- React rendering.
+- Component re-rendering.
+- Route loading.
+- Database queries.
+- Supabase client initialization.
+- Authentication checks.
+- API requests.
+- Data fetching patterns.
+- Network waterfalls.
+- Large JavaScript bundles.
+- Unnecessary dependencies.
+- Image sizes.
+- Caching.
+- Repeated queries.
+- Pagination.
+- Dashboard data loading.
+
+Measure performance before and after changes.
+
+### Navigation optimization
+
+When a user navigates between panels:
+
+- Avoid unnecessary full-page reloads.
+- Avoid reinitializing the application unnecessarily.
+- Avoid repeatedly fetching unchanged data.
+- Avoid duplicate authentication checks.
+- Avoid duplicate API calls.
+- Preserve appropriate navigation state.
+- Use route-level code splitting.
+- Load secondary modules only when required.
+- Keep navigation responsive.
+
+Use appropriate caching and state management, but never allow private data from one school or user to appear in another user's session.
+
+### Data loading strategy
+
+Use progressive loading.
+
+For example:
+
+1. Load the authenticated user's authorized application shell.
+2. Display the relevant dashboard structure.
+3. Load the most important information.
+4. Load secondary statistics and reports afterward.
+5. Load heavy tables and historical records only when needed.
+
+Show useful loading skeletons instead of freezing the interface.
+
+Use optimistic updates only where safe and appropriate.
+
+### Database performance
+
+Inspect actual query patterns.
+
+Optimize:
+- Frequently used filters.
+- school_id lookups.
+- User membership lookups.
+- Student searches.
+- Attendance queries.
+- Results queries.
+- Financial records.
+- Notifications.
+- Reports.
+
+Add indexes based on actual query needs and query plans.
+
+Avoid fetching entire school datasets when only one page of records is needed.
+
+### Performance measurement
+
+Measure:
+- Initial application load.
+- Login-to-dashboard time.
+- Route transition time.
+- Database query latency.
+- API response time.
+- Dashboard interactive time.
+- Search response time.
+
+Track median and p95 performance where possible.
+
+Set realistic performance budgets and report actual measurements.
+
+Do not fabricate performance improvements.
+
+---
+
+# PART 4: COMPLETE APPLICATION STRUCTURE, LAYOUT AND PAGINATION
+
+## Objective
+
+Review the entire platform and make sure every page fits properly.
+
+I do not want unnecessary designs, oversized sections, broken layouts, cluttered interfaces, or poorly structured information.
+
+Every screen must be carefully organized.
+
+### Application design
+
+Maintain a consistent mobile-first application structure.
+
+Use:
+- Compact application headers.
+- Proper role-specific navigation.
+- Bottom navigation on mobile where appropriate.
+- Clean desktop side navigation.
+- Well-organized content areas.
+- Reusable cards.
+- Consistent typography.
+- Appropriate spacing.
+- Clear section hierarchy.
+- Mobile-friendly forms.
+- Organized detail screens.
+
+### Remove unnecessary design elements
+
+Audit and remove or simplify:
+- Redundant banners.
+- Oversized decorative sections.
+- Repeated information.
+- Unnecessary cards.
+- Excessive shadows.
+- Excessive gradients.
+- Large empty spaces.
+- Decorative elements without functional value.
+- Duplicate navigation.
+- Unnecessary buttons.
+- Unused components.
+- Cluttered dashboards.
+
+Do not remove useful functionality.
+
+Every component should serve a purpose.
+
+### Pagination requirements
+
+Pagination must be implemented properly across all data-heavy modules.
+
+Audit:
+- Students.
+- Teachers.
+- Staff.
+- Parents.
+- Schools.
+- Attendance records.
+- Results.
+- Payments.
+- Transactions.
+- Notifications.
+- Reports.
+- Audit logs.
+- Other large datasets.
+
+Requirements:
+
+1. Use server-side pagination for large datasets.
+2. Avoid loading thousands of records into the browser.
+3. Use appropriate page sizes.
+4. Provide next and previous controls.
+5. Display the current page and available record count where practical.
+6. Preserve search and filter conditions when navigating pages.
+7. Reset pagination appropriately when filters change.
+8. Use efficient database queries.
+9. Avoid pagination that loads the entire dataset before splitting it on the frontend.
+10. Make pagination comfortable on mobile.
+
+Where appropriate, use cursor-based pagination for very large or frequently changing datasets.
+
+Every page must remain responsive at mobile widths.
+
+---
+
+# PART 5: CENTRALIZED EMAIL INFRASTRUCTURE WITH INDIVIDUAL SCHOOL CONTROL
+
+## Objective
+
+Implement a professional email communication system for the entire Paxora platform.
+
+I want a central email infrastructure that can be managed by the platform while allowing individual schools to control their own communications.
+
+The system should support sending emails to:
+
+- Teachers.
+- Parents.
+- Students where appropriate.
+- School staff.
+- Administrators.
+- Other authorized recipients.
+
+### Email architecture
+
+Inspect the current email implementation before making changes.
+
+Determine whether the application already has:
+- Email services.
+- SMTP configuration.
+- Gmail integration.
+- Email templates.
+- Notification functions.
+- Background email jobs.
+- Email logs.
+- Existing communication settings.
+
+Then design the most appropriate architecture.
+
+### Central platform email management
+
+Super Admin should have a central email management area.
+
+It should allow authorized platform administrators to:
+- Configure the primary email provider.
+- Monitor email delivery.
+- Monitor failed emails.
+- View platform email usage.
+- Manage provider credentials securely.
+- Set platform-wide email policies.
+- Monitor email sending limits.
+- Review delivery logs.
+- Manage system-generated emails.
+
+### Individual school email management
+
+Each school must have its own communication settings.
+
+An authorized School Admin should be able to:
+- Configure the school's email sender identity.
+- Connect an approved Gmail or Google Workspace account through OAuth where supported.
+- Manage school email preferences.
+- Create or select email templates.
+- Send announcements.
+- Send messages to teachers.
+- Send messages to parents.
+- Send messages to staff.
+- Send messages to authorized student recipients.
+- View the school's own email history.
+- Monitor delivery and failure status.
+
+### Important email provider architecture
+
+Do not assume that one shared Gmail account can safely send all schools' messages while pretending to be each school's personal address.
+
+Evaluate two approaches:
+
+**Option A: Centralized transactional email provider**
+
+Use a central email service with verified sending domains and appropriate sender identities.
+
+Each school should have controlled sender settings, templates, and communication records.
+
+**Option B: School-connected Gmail or Google Workspace**
+
+Allow each school to connect its own Google account through secure OAuth authorization.
+
+Each school's account must remain independent.
+
+Store tokens securely on the server, never in frontend code or browser local storage.
+
+Respect Google's API permissions, sending quotas, revocation, and account restrictions.
+
+### Recommended architecture
+
+Evaluate both options and recommend the most reliable architecture.
+
+A hybrid solution may be appropriate:
+
+- Centralized transactional email for platform-generated messages and schools without a connected provider.
+- School-connected Google Workspace accounts for schools that require sending through their own official email identity.
+
+Do not assume this is automatically the best option. Inspect the existing implementation and explain your recommendation.
+
+### Email isolation
+
+School A must never:
+- See School B's email history.
+- Send emails using School B's connected account.
+- Access School B's OAuth tokens.
+- Manage School B's templates.
+- Access School B's recipient lists.
+
+All email operations must verify school membership and authorization.
+
+### Email functionality
+
+Build or improve:
+- Email composition.
+- Recipient selection.
+- Group messaging.
+- Templates.
+- Bulk messaging.
+- Delivery status.
+- Failed delivery reporting.
+- Retry handling.
+- Email audit logs.
+- Rate limiting.
+- Queue-based sending for bulk operations.
+
+Avoid sending large batches synchronously through a single browser request.
+
+Prevent accidental duplicate emails.
+
+Include appropriate unsubscribe and communication preference handling where legally and operationally required.
+
+---
+
+# PART 6: AUDIT AND IMPROVE THE EXISTING PAXORA AI AGENT SYSTEM
+
+## THIS IS A CRITICAL PART OF THE PROJECT
+
+An AI agent has already been created within the application.
+
+Do not ignore it.
+
+Do not assume that the existing agent is functioning correctly.
+
+I want you to locate, inspect, understand, and audit the actual implementation before deciding what to change.
+
+The agent is an important part of the Paxora platform.
+
+### First: inspect the existing agent
+
+Locate:
+- Agent implementation files.
+- Agent configuration.
+- System prompts.
+- AI API integrations.
+- Model configuration.
+- Available tools.
+- Database connections.
+- Agent memory.
+- Conversation history.
+- Background tasks.
+- Tool execution functions.
+- School context resolution.
+- Super Admin agent functionality.
+- Existing agent UI.
+
+Produce a complete report describing what the agent currently does, what it is intended to do, what works, what is incomplete, and what is unsafe or poorly designed.
+
+Do not invent agent capabilities that are not implemented.
+
+### Second: define the correct agent architecture
+
+Paxora should have a multi-agent structure with two clearly separated levels.
+
+**A. Individual School AI Agent**
+
+Every school should have its own logically isolated AI agent.
+
+The agent should operate within the context of its assigned school.
+
+Depending on the school's enabled features and user permissions, it may assist with:
+
+- Student information.
+- Attendance analysis.
+- Academic performance.
+- Results analysis.
+- Timetables.
+- School announcements.
+- Staff information.
+- Parent communication.
+- Fee and payment summaries.
+- Administrative reports.
+- School operations.
+- Frequently asked questions.
+
+It should be capable of answering questions using authorized school data rather than relying only on generic AI knowledge.
+
+Examples:
+
+- How many students are currently enrolled?
+- Which classes have incomplete attendance records?
+- Which students have outstanding fees?
+- Summarize this term's attendance.
+- Identify students whose performance has declined.
+- Prepare a report for the School Admin.
+- Draft an announcement for parents.
+- Summarize outstanding administrative tasks.
+
+These are examples of intended functionality, not permission to invent database fields or bypass authorization.
+
+### School agent requirements
+
+Each agent must:
+- Resolve its school context securely.
+- Use only authorized school data.
+- Respect the requesting user's role.
+- Respect existing RLS policies.
+- Have isolated conversation history.
+- Have isolated memory.
+- Never access another school's data.
+- Avoid inventing information.
+- Explain when required data is unavailable.
+- Distinguish actual records from AI-generated suggestions.
+
+### B. Super Admin AI Agent
+
+The Super Admin should have a separate platform-level agent.
+
+This agent should help manage the entire SaaS platform.
+
+Potential capabilities:
+
+- Summarize platform-wide statistics.
+- Monitor school activity.
+- Identify schools experiencing system problems.
+- Analyze platform usage.
+- Monitor email delivery.
+- Monitor AI agent usage.
+- Identify unusual operational patterns.
+- Prepare platform reports.
+- Summarize support issues.
+- Identify performance bottlenecks.
+- Help Super Admin prioritize operational tasks.
+
+The Super Admin agent must have platform-wide access only through explicitly authorized server-side tools.
+
+It must not simply inherit permissions from an ordinary school agent.
+
+### Third: agent tools and actions
+
+Audit which tools the existing agent can actually use.
+
+Where appropriate, implement secure tools for:
+- Reading authorized school statistics.
+- Searching school records.
+- Summarizing attendance.
+- Analyzing academic performance.
+- Generating reports.
+- Drafting announcements.
+- Preparing email messages.
+- Monitoring school operations.
+
+Distinguish between read-only and write actions.
+
+Sensitive operations must require appropriate authorization and, where necessary, explicit human confirmation.
+
+For example:
+
+- Reading attendance summaries may be permitted.
+- Drafting an email may be permitted.
+- Sending a bulk email must require authorization and confirmation.
+- Modifying student records must require appropriate permissions.
+- Deleting records must require stricter controls.
+
+Never allow the AI agent to execute arbitrary SQL, bypass RLS, or access service credentials through model-generated code.
+
+### Fourth: agent memory and context
+
+Implement a safe context strategy.
+
+Each school agent should maintain its own:
+- School configuration.
+- Conversation history.
+- Relevant operational context.
+- Authorized memory.
+- Agent preferences.
+
+Do not mix memory between schools.
+
+Do not assume that every conversation should become permanent memory.
+
+Store only useful, appropriate information according to retention and privacy policies.
+
+### Fifth: agent interface
+
+Audit the existing agent interface.
+
+Improve it so that it feels like a genuine intelligent assistant within the mobile application.
+
+It should support:
+- Conversational interaction.
+- Clear response formatting.
+- Loading indicators.
+- Tool execution status.
+- Error handling.
+- Suggested questions.
+- Relevant actions.
+- Conversation history.
+- Mobile-friendly interaction.
+
+The agent must not pretend that it has performed an operation when it has only generated a suggestion.
+
+Clearly distinguish completed actions, pending approvals, and recommendations.
+
+### Sixth: evaluate the best agent strategy
+
+After auditing the existing implementation, recommend the best architecture.
+
+Consider:
+- One isolated logical agent per school.
+- Shared agent infrastructure with tenant-scoped context.
+- Separate Super Admin agent.
+- Appropriate model selection.
+- Tool-based execution.
+- Memory isolation.
+- AI usage limits.
+- Cost control.
+- Rate limiting.
+- Audit logging.
+
+Do not create 1,000 separately deployed AI applications if a secure shared infrastructure with logically isolated school agents is more efficient.
+
+The goal is independent school intelligence, not unnecessary infrastructure complexity.
+
+---
+
+# PART 7: SUPER ADMIN CONTROL CENTER
+
+Audit and improve the Super Admin experience.
+
+Super Admin should be able to oversee the entire platform without having to manually inspect every school.
+
+Create a professional control center for:
+
+1. School management.
+2. Platform usage.
+3. Subscription management.
+4. User management.
+5. System health.
+6. Email infrastructure.
+7. AI agent monitoring.
+8. Platform notifications.
+9. Security monitoring.
+10. Audit logs.
+11. Performance metrics.
+12. Platform settings.
+
+Add useful operational insights.
+
+For example, the Super Admin should be able to identify:
+- Schools with unusual error rates.
+- Schools with email delivery failures.
+- Schools approaching usage limits.
+- Schools with inactive AI agents.
+- Schools experiencing slow loading.
+- Platform-wide service problems.
+
+Use real application data.
+
+Do not create fake charts, statistics, or monitoring information.
+
+---
+
+# PART 8: SECURITY, PRIVACY AND RELIABILITY
+
+Before finalizing any implementation, verify:
+
+- Supabase Auth remains secure.
+- RLS remains enabled and correct.
+- Tenant isolation is enforced.
+- School agent tools cannot access other tenants.
+- Super Admin permissions are secure.
+- Email OAuth tokens are protected.
+- API secrets are server-side only.
+- AI agent tools are permission-checked.
+- Bulk emails are rate-limited.
+- Sensitive actions are logged.
+- Caching is tenant-aware.
+- Session changes clear or invalidate user-specific cached data.
+- Background jobs retain correct tenant context.
+- Errors do not expose private information.
+
+Never weaken security for performance or convenience.
+
+---
+
+# PART 9: IMPLEMENTATION STRATEGY
+
+This is a large project. Do not attempt to change everything in one operation.
+
+Execute in these phases:
+
+## Phase 1 — Full system inspection
+
+Inspect the entire repository.
+
+Identify:
+- Existing architecture.
+- Existing animation and branding.
+- Multi-tenant implementation.
+- Database structure.
+- Authentication and RLS.
+- Performance problems.
+- Pagination.
+- Email implementation.
+- Existing AI agent.
+- Super Admin features.
+
+Produce a detailed audit.
+
+Do not modify code yet.
+
+## Phase 2 — Architecture and action plan
+
+Provide:
+- Recommended improvements.
+- Identified security risks.
+- Proposed changes.
+- Files affected.
+- Database migrations required.
+- Dependencies.
+- Potential breaking changes.
+- Testing requirements.
+
+Prioritize critical issues.
+
+## Phase 3 — Brand and application experience
+
+Implement the Paxora introduction animation and improve the application shell, navigation, page structure, and mobile experience.
+
+## Phase 4 — Multi-tenant security and scalability
+
+Harden tenant isolation, database queries, RLS, caching, and school context resolution.
+
+## Phase 5 — Performance and pagination
+
+Optimize authentication, navigation, database access, route loading, and large datasets.
+
+## Phase 6 — Central email infrastructure
+
+Implement the approved email architecture, school-level configuration, and secure sending workflows.
+
+## Phase 7 — AI agent audit and enhancement
+
+Complete the existing school agent and Super Admin agent according to the approved architecture.
+
+## Phase 8 — Super Admin control center
+
+Improve platform-wide monitoring and management.
+
+## Phase 9 — Full quality assurance
+
+Test the entire application.
+
+---
+
+# PART 10: REQUIRED TESTING
+
+Test at minimum:
+
+### Tenant isolation
+- Two different schools.
+- Different school administrators.
+- Different teachers.
+- Different students.
+- Different parents.
+- Separate agent conversations.
+- Separate email accounts.
+
+### Performance
+- Dashboard loading.
+- Route navigation.
+- Search.
+- Pagination.
+- Large datasets.
+- Session restoration.
+- Multiple concurrent users.
+
+### Email
+- Central email sending.
+- School-connected Gmail.
+- Recipient selection.
+- Bulk sending.
+- Failed delivery.
+- Retry behavior.
+- School-level email isolation.
+
+### AI agent
+- School agent data retrieval.
+- School agent permissions.
+- School agent memory isolation.
+- Super Admin agent capabilities.
+- Unauthorized requests.
+- Tool execution.
+- Confirmation for sensitive actions.
+- Hallucination and unavailable-data handling.
+
+### Mobile application
+- Login and introduction animation.
+- Navigation.
+- Dashboards.
+- Forms.
+- Tables.
+- Pagination.
+- Email screens.
+- AI agent interface.
+
+Use a 390 × 844 viewport as a primary mobile test size.
+
+---
+
+# PART 11: FINAL REPORT
+
+At the end of the work, provide a detailed report with:
+
+1. Paxora animation implementation status.
+2. Multi-tenant architecture assessment.
+3. Tenant isolation test results.
+4. Performance improvements and measured results.
+5. Pagination implementation status.
+6. Email infrastructure recommendation and implementation status.
+7. School AI agent audit.
+8. School AI agent improvements.
+9. Super Admin AI agent audit and improvements.
+10. Super Admin control center improvements.
+11. Files changed.
+12. Database migrations created or modified.
+13. Tests performed.
+14. Outstanding risks.
+15. Manual setup requirements.
+
+Classify each major component as:
+- NOT IMPLEMENTED
+- IN PROGRESS
+- IMPLEMENTED BUT NOT VERIFIED
+- VERIFIED
+
+Never claim a feature is complete simply because code was generated.
+
+---
+
+# FINAL EXECUTION INSTRUCTION
+
+Start by inspecting the actual Paxora repository.
+
+Pay particular attention to the existing AI agent. Do not overlook it, replace it blindly, or assume it works.
+
+My priorities are:
+
+1. A beautiful Paxora mobile application experience.
+2. Secure support for 1,000 independent schools.
+3. No cross-school data mixture under any circumstances.
+4. Very fast loading and navigation.
+5. Properly organized, paginated application screens.
+6. Central email infrastructure with individual school control.
+7. A genuinely useful AI agent for every school.
+8. A powerful Super Admin control and intelligence center.
+
+**Do not start by randomly modifying files. First understand the existing system, audit the implementation, identify the highest-risk issues, and propose the best technical action plan. Then implement each approved phase carefully, with testing after every major change.**

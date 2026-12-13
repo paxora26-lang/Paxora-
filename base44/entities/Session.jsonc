@@ -1,0 +1,45 @@
+{
+  "name": "Session",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Academic session name e.g. 2024/2025"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is the current active session"
+    },
+    "next_term_fees": {
+      "type": "string",
+      "description": "Next term school fees \u2014 can include words and numbers e.g. 'Fifty Thousand Naira (\u20a650,000)'"
+    },
+    "resumption_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Next term resumption date"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

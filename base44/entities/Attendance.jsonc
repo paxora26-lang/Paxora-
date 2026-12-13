@@ -1,0 +1,59 @@
+{
+  "name": "Attendance",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "branch_id": {
+      "type": "string",
+      "description": "Branch ID (auto-injected by the data proxy for branch-scoped isolation)"
+    },
+    "student_id": {
+      "type": "string",
+      "description": "Reference to Student.id"
+    },
+    "class_id": {
+      "type": "string",
+      "description": "Reference to Class.id"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Attendance date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "present",
+        "absent"
+      ],
+      "description": "Attendance status"
+    },
+    "marked_by": {
+      "type": "string",
+      "description": "Staff user_id who marked attendance"
+    }
+  },
+  "required": [
+    "student_id",
+    "class_id",
+    "date",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

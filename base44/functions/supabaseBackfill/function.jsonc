@@ -1,0 +1,4 @@
+{
+  "name": "supabaseBackfill",
+  "entry": "entry.ts"
+}

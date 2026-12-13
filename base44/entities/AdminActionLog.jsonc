@@ -1,0 +1,64 @@
+{
+  "name": "AdminActionLog",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "admin_user_id": {
+      "type": "string",
+      "description": "SchoolUser.id of the admin"
+    },
+    "admin_name": {
+      "type": "string",
+      "description": "Admin full name"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "add_points",
+        "deduct_points",
+        "reset_monthly",
+        "approve_bonus",
+        "reject_bonus",
+        "mark_paid"
+      ],
+      "description": "Type of admin action"
+    },
+    "target_staff_id": {
+      "type": "string",
+      "description": "SchoolUser.id of affected teacher"
+    },
+    "target_staff_name": {
+      "type": "string",
+      "description": "Affected teacher name"
+    },
+    "details": {
+      "type": "string",
+      "description": "Description of the action"
+    },
+    "points": {
+      "type": "number",
+      "description": "Points involved (if applicable)"
+    }
+  },
+  "required": [
+    "admin_user_id",
+    "action"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

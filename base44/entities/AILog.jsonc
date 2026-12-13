@@ -1,0 +1,89 @@
+{
+  "name": "AILog",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID \u2014 tenant isolation key"
+    },
+    "school_name": {
+      "type": "string",
+      "description": "School name \u2014 denormalized for display"
+    },
+    "agent_name": {
+      "type": "string",
+      "description": "AI agent name that performed the action"
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "AI agent ID that performed the action"
+    },
+    "job_id": {
+      "type": "string",
+      "description": "Reference to AIJob.id if the action was part of a job"
+    },
+    "action": {
+      "type": "string",
+      "description": "What the AI did (e.g. 'attendance_scan', 'fee_reminder_sent', 'library_reminder_sent')"
+    },
+    "duration_ms": {
+      "type": "number",
+      "description": "How long the action took in milliseconds"
+    },
+    "success": {
+      "type": "boolean",
+      "description": "Whether the action succeeded"
+    },
+    "failure_reason": {
+      "type": "string",
+      "description": "Reason for failure if success is false"
+    },
+    "api_calls": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of API calls made during this action"
+    },
+    "messages_generated": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of messages generated"
+    },
+    "sms_sent": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of SMS sent"
+    },
+    "emails_sent": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of emails sent"
+    },
+    "errors": {
+      "type": "string",
+      "description": "Any errors encountered (concatenated)"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the log entry was recorded"
+    }
+  },
+  "required": [
+    "school_id",
+    "action"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "name": "ImportExportLog",
+  "type": "object",
+  "properties": {
+    "operation_type": {
+      "type": "string",
+      "enum": [
+        "import",
+        "export"
+      ],
+      "description": "Whether this was an import or export operation"
+    },
+    "module": {
+      "type": "string",
+      "enum": [
+        "students",
+        "staff",
+        "parents",
+        "classes",
+        "subjects",
+        "scores",
+        "payments",
+        "sessions",
+        "departments",
+        "attendance",
+        "full_backup"
+      ],
+      "description": "Which data module was imported or exported"
+    },
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy)"
+    },
+    "school_identifier": {
+      "type": "string",
+      "description": "School short identifier (denormalized for display)"
+    },
+    "branch_id": {
+      "type": "string",
+      "description": "Branch ID if the operation was branch-scoped (null for admin/school-wide)"
+    },
+    "branch_name": {
+      "type": "string",
+      "description": "Branch name (denormalized, if applicable)"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Full name of the user who performed the operation"
+    },
+    "user_role": {
+      "type": "string",
+      "description": "Role of the user (admin, staff, etc.)"
+    },
+    "records_total": {
+      "type": "number",
+      "description": "Total records in the file"
+    },
+    "records_imported": {
+      "type": "number",
+      "default": 0,
+      "description": "Records successfully imported (imports only)"
+    },
+    "records_skipped": {
+      "type": "number",
+      "default": 0,
+      "description": "Records skipped due to validation errors (imports only)"
+    },
+    "records_exported": {
+      "type": "number",
+      "default": 0,
+      "description": "Records exported (exports only)"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "success",
+        "partial",
+        "failed",
+        "rejected"
+      ],
+      "description": "Outcome of the operation"
+    },
+    "error_summary": {
+      "type": "string",
+      "description": "Summary of errors or rejection reason"
+    },
+    "filters_applied": {
+      "type": "object",
+      "description": "Export filters that were applied {session, class, gender, status, branch, date_from, date_to}"
+    },
+    "file_format": {
+      "type": "string",
+      "enum": [
+        "csv",
+        "json"
+      ],
+      "description": "File format used"
+    },
+    "operation_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp of the operation"
+    }
+  },
+  "required": [
+    "operation_type",
+    "module",
+    "operation_time",
+    "result"
+  ],
+  "rls": {
+    "create": null,
+    "read": null,
+    "update": null,
+    "delete": null
+  }
+}

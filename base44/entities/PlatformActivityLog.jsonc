@@ -1,0 +1,76 @@
+{
+  "name": "PlatformActivityLog",
+  "type": "object",
+  "properties": {
+    "admin_id": {
+      "type": "string",
+      "description": "PlatformAdmin.id who performed the action"
+    },
+    "admin_email": {
+      "type": "string",
+      "description": "Admin email (denormalized for display)"
+    },
+    "admin_role": {
+      "type": "string",
+      "description": "Admin role at time of action"
+    },
+    "action": {
+      "type": "string",
+      "description": "Action performed (login, create_admin, update_admin, delete_admin, change_password, seed_owner, etc.)"
+    },
+    "target_id": {
+      "type": "string",
+      "description": "ID of target entity (if applicable)"
+    },
+    "target_email": {
+      "type": "string",
+      "description": "Email of target admin (if applicable)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the action"
+    },
+    "ip_address": {
+      "type": "string",
+      "description": "Request IP address"
+    },
+    "user_agent": {
+      "type": "string",
+      "description": "Browser/device user agent"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failed"
+      ],
+      "description": "Whether the action succeeded or failed"
+    }
+  },
+  "required": [
+    "admin_id",
+    "action"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "__platform_service_only__"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "__platform_service_only__"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "__platform_service_only__"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "__platform_service_only__"
+      }
+    }
+  }
+}

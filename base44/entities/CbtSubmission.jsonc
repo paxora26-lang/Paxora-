@@ -1,0 +1,65 @@
+{
+  "name": "CbtSubmission",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "exam_id": {
+      "type": "string",
+      "description": "Reference to CbtExam.id"
+    },
+    "student_id": {
+      "type": "string",
+      "description": "Reference to Student.id"
+    },
+    "answers": {
+      "type": "array",
+      "description": "Array of answer objects [{question_index, selected_option_index, theory_answer}]",
+      "items": {
+        "type": "object"
+      }
+    },
+    "score": {
+      "type": "number",
+      "description": "Auto-calculated score for MCQ"
+    },
+    "total_questions": {
+      "type": "number"
+    },
+    "submitted_at": {
+      "type": "string",
+      "description": "ISO timestamp when submitted"
+    },
+    "time_taken_minutes": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "submitted"
+      ],
+      "default": "in_progress"
+    }
+  },
+  "required": [
+    "exam_id",
+    "student_id"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

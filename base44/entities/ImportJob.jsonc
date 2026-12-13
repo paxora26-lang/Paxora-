@@ -1,0 +1,89 @@
+{
+  "name": "ImportJob",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID \u2014 tenant isolation key. Every import job is locked to one school."
+    },
+    "module": {
+      "type": "string",
+      "enum": [
+        "students",
+        "staff",
+        "parents"
+      ],
+      "description": "Which import type this job represents"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "completed",
+        "failed"
+      ],
+      "default": "pending",
+      "description": "Current job status in the queue"
+    },
+    "admin_user_id": {
+      "type": "string",
+      "description": "SchoolUser.id of the admin who submitted the import"
+    },
+    "school_identifier": {
+      "type": "string",
+      "description": "School short identifier (denormalized for the executor)"
+    },
+    "total_rows": {
+      "type": "number",
+      "default": 0,
+      "description": "Total rows submitted in this job"
+    },
+    "payload": {
+      "type": "object",
+      "description": "The validated rows to import (chunk of up to 250 rows)"
+    },
+    "result": {
+      "type": "object",
+      "description": "The import result once the job completes: { success, failed, duplicateRows, failedRows, totalRows }"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error details if the job failed"
+    },
+    "created_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the job was created"
+    },
+    "started_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the job started executing"
+    },
+    "completed_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the job finished (completed or failed)"
+    }
+  },
+  "required": [
+    "school_id",
+    "module",
+    "admin_user_id"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

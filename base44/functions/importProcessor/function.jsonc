@@ -1,0 +1,4 @@
+{
+  "name": "importProcessor",
+  "entry": "entry.ts"
+}

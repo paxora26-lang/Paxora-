@@ -1,0 +1,465 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PAXORA EDU — GLOBAL DESIGN SYSTEM
+   One source of truth for colors, typography, spacing, and components.
+   Every portal (Superadmin, Admin, Staff, Student, Parent) inherits these
+   tokens.  Pages should use the component classes below — not raw utility
+   strings — so visual consistency is enforced at the CSS level.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* ── Font ── */
+    --font-sans: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-inter: 'Plus Jakarta Sans', sans-serif;
+
+    /* ── Spacing scale (4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48) ── */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+
+    /* ── Surface & content ── */
+    --background: 210 25% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* ── Brand ── */
+    --primary: 221 83% 30%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* ── Neutral ── */
+    --muted: 210 25% 95%;
+    --muted-foreground: 215 16% 45%;
+    --accent: 221 83% 96%;
+    --accent-foreground: 221 83% 30%;
+    --border: 214 24% 90%;
+    --input: 214 24% 88%;
+    --ring: 221 83% 30%;
+
+    /* ── Semantic ── */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 152 69% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 45%;
+    --warning-foreground: 0 0% 100%;
+    --info: 210 80% 50%;
+    --info-foreground: 0 0% 100%;
+
+    /* ── Chart palette ── */
+    --chart-1: 221 83% 30%;
+    --chart-2: 38 92% 50%;
+    --chart-3: 152 69% 36%;
+    --chart-4: 262 52% 47%;
+    --chart-5: 340 65% 48%;
+
+    /* ── Radius — refined mobile-first & enterprise baseline ── */
+    --radius: 0.75rem;
+
+    /* ── Sidebar ── */
+    --sidebar-background: 0 0% 99%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 221 83% 30%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 210 28% 95%;
+    --sidebar-accent-foreground: 221 83% 30%;
+    --sidebar-border: 214 24% 90%;
+    --sidebar-ring: 221 83% 30%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 223 47% 14%;
+    --muted-foreground: 215 16% 57%;
+    --accent: 223 47% 18%;
+    --accent-foreground: 217 91% 60%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 152 69% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 210 80% 55%;
+    --info-foreground: 0 0% 100%;
+    --border: 223 47% 18%;
+    --input: 223 47% 18%;
+    --ring: 217 91% 60%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 38 92% 50%;
+    --chart-3: 152 69% 42%;
+    --chart-4: 262 52% 60%;
+    --chart-5: 340 65% 55%;
+    --sidebar-background: 222 47% 7%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 223 47% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 223 47% 16%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Consistent heading rhythm — tight, confident enterprise display */
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.022em;
+    line-height: 1.25;
+  }
+
+  /* Prevent text from spilling outside cards/containers without squishing
+     table columns / flex items */
+  p, span, li, td, th, h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   COMPONENT CLASSES — Enterprise & Mobile-First App Design System
+   ═══════════════════════════════════════════════════════════════════════ */
+@layer components {
+
+  /* ── Page container — consistent padding + max-width for every page ── */
+  .page-container {
+    @apply w-full min-w-0 max-w-7xl mx-auto space-y-4 sm:space-y-6;
+  }
+
+  /* ── Page header — title + optional subtitle + action slot ── */
+  .page-header {
+    @apply flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-w-0;
+  }
+  .page-title {
+    @apply text-xl sm:text-2xl font-bold text-foreground tracking-tight;
+  }
+  .page-subtitle {
+    @apply text-xs sm:text-sm text-muted-foreground mt-0.5;
+  }
+
+  /* ── Section heading — card or section internal title ── */
+  .section-title {
+    @apply text-sm sm:text-base font-semibold text-foreground tracking-tight;
+  }
+
+  /* ── Card surface — single elevation, subtle border ── */
+  .card {
+    @apply min-w-0 bg-card rounded-2xl border border-border/90 p-3.5 sm:p-5 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)];
+  }
+
+  /* ── High-contrast dark summary hero card (Reference 1 & 2) ── */
+  .app-hero-card {
+    @apply min-w-0 rounded-3xl bg-slate-900 text-white p-4 sm:p-5 shadow-lg shadow-slate-900/10 dark:bg-slate-900 dark:border dark:border-slate-800;
+  }
+
+  /* ── Soft mobile list row (Reference 1 & 2) ── */
+  .app-list-row {
+    @apply min-w-0 flex items-center gap-3 sm:gap-3.5 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-2xl bg-card border border-border/80 transition-colors hover:bg-muted/40;
+  }
+
+  /* ── Floating capsule bottom navigation bar (Reference 2) ── */
+  .app-pill-nav {
+    @apply rounded-[26px] bg-card/95 backdrop-blur-xl border border-border/80 shadow-[0_10px_30px_rgba(15,23,42,0.12)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)];
+  }
+
+  /* ── Card grid — even gap between cards in a grid ── */
+  .card-grid {
+    @apply grid gap-3 sm:gap-4 min-w-0;
+  }
+
+  /* ── Stat card — enterprise SaaS metric display ── */
+  .stat-card {
+    @apply min-w-0 bg-card rounded-2xl border border-border/90 p-3.5 sm:p-5 transition-all hover:border-border flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)];
+  }
+  .stat-card-header {
+    @apply flex items-center justify-between gap-2 mb-2.5 sm:mb-3;
+  }
+  .stat-card-label {
+    @apply text-xs font-medium text-muted-foreground truncate;
+  }
+  .stat-card-icon {
+    @apply w-8 h-8 rounded-xl bg-muted/70 text-foreground flex items-center justify-center shrink-0 border border-border/50;
+  }
+  .stat-card-value {
+    @apply text-xl sm:text-3xl font-bold text-foreground leading-none font-mono tabular-nums tracking-tight truncate;
+  }
+  .stat-card-subtext {
+    @apply text-[11px] text-muted-foreground mt-2 truncate flex items-center gap-1.5;
+  }
+
+  /* ── Data table wrapper — scrollable, consistent border, no data loss ── */
+  .data-table-wrapper {
+    @apply w-full overflow-x-auto rounded-2xl border border-border bg-card;
+  }
+
+  /* ── Responsive table styling with clean mobile affordances ── */
+  @media (max-width: 1023px) {
+    .data-table-wrapper {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+  }
+
+  /* ── Stacked card layout on mobile for <Table responsive> ── */
+  @media (max-width: 767px) {
+    .table-responsive-cards {
+      overflow-x: visible;
+    }
+    .table-responsive-cards table,
+    .table-responsive-cards tbody,
+    .table-responsive-cards tr,
+    .table-responsive-cards td {
+      display: block;
+      width: 100%;
+    }
+    .table-responsive-cards thead {
+      display: none;
+    }
+    .table-responsive-cards tbody tr {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .table-responsive-cards tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .table-responsive-cards tbody td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.35rem 0;
+      text-align: right;
+      border: 0;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .table-responsive-cards tbody td > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .table-responsive-cards tbody td[data-label]::before {
+      content: attr(data-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: hsl(var(--muted-foreground));
+      text-align: left;
+      flex-shrink: 0;
+    }
+  }
+
+  /* ── Empty state — centered icon + message ── */
+  .empty-state {
+    @apply flex flex-col items-center justify-center text-center py-12 px-6;
+  }
+  .empty-state-icon {
+    @apply w-12 h-12 rounded-2xl bg-muted text-muted-foreground flex items-center justify-center mb-4;
+  }
+  .empty-state-title {
+    @apply text-sm font-semibold text-foreground;
+  }
+  .empty-state-message {
+    @apply text-xs text-muted-foreground mt-1 max-w-xs;
+  }
+
+  /* ── Form field — label + input + helper text wrapper ── */
+  .form-field {
+    @apply space-y-2;
+  }
+  .form-label {
+    @apply text-sm font-medium text-foreground;
+  }
+  .form-helper {
+    @apply text-xs text-muted-foreground;
+  }
+  .form-error {
+    @apply text-xs text-destructive;
+  }
+
+  /* ── Standard form input ── */
+  .form-input {
+    @apply flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* ── Semantic badges ── */
+  .badge-success {
+    @apply inline-flex items-center rounded-md bg-success/10 text-success px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .badge-warning {
+    @apply inline-flex items-center rounded-md bg-warning/10 text-warning px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .badge-info {
+    @apply inline-flex items-center rounded-md bg-info/10 text-info px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .badge-error {
+    @apply inline-flex items-center rounded-md bg-destructive/10 text-destructive px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .badge-neutral {
+    @apply inline-flex items-center rounded-md bg-muted text-muted-foreground px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  /* ── Loading skeleton — consistent pulse animation ── */
+  .skeleton {
+    @apply animate-pulse rounded-md bg-muted;
+  }
+}
+
+/* ── Global button performance: instant visual feedback ── */
+button, [role="button"], a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: opacity 80ms ease, transform 80ms ease !important;
+}
+
+/* WebView / mobile: suppress the iOS long-press callout and text selection
+   on interactive chrome (buttons, nav) so the app feels native. */
+button, [role="button"], nav {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button:active, [role="button"]:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+/* Smooth scroll everywhere */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Stop horizontal viewport overflow (using clip so sticky headers keep working)
+   and prevent viewport bounce on mobile WebView. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+
+/* ── Hide scrollbars while preserving native scroll physics ── */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ── Mobile safe-area utilities (notch / home bar) ── */
+.safe-area-top    { padding-top:    env(safe-area-inset-top,    0px); }
+.safe-area-bottom { padding-bottom: env(safe-area-inset-bottom, 12px); }
+
+/* ── Hide scrollbars on touch devices while preserving native scroll physics ── */
+@media (hover: none) and (pointer: coarse) {
+  *::-webkit-scrollbar { display: none; }
+  * { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* ── Native-like tap targets — 44px minimum height for interactive
+       elements on touch devices without distorting compact switches/checks. ── */
+  button:not([role="checkbox"]):not([role="switch"]):not([role="radio"]):not([data-compact="true"]),
+  input:not([type="checkbox"]):not([type="radio"]),
+  a:not([data-compact="true"]),
+  [role="button"]:not([data-compact="true"]) {
+    min-height: 44px;
+  }
+
+  /* ── Touch targets — table row action buttons meet the 44x44px minimum
+       recommended for accessible mobile hit areas without inflating compact
+       desktop table rows. ── */
+  td button:not([role="checkbox"]):not([role="switch"]):not([role="radio"]),
+  td [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  .result-template, .result-template * { visibility: visible; }
+  .result-template { position: absolute; inset: 0; width: 210mm; min-height: 297mm; }
+}
+
+/* ── Disable image callouts and dragging in mobile browsers/WebViews ── */
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* ── PaxoraEdu native-like launch splash keyframes ── */
+@keyframes paxoraSplashRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes paxoraSplashBar {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.paxora-splash-crest {
+  animation: paxoraSplashRise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.paxora-splash-bar {
+  animation: paxoraSplashBar 560ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .paxora-splash-crest,
+  .paxora-splash-bar,
+  .animate-pulse,
+  .animate-spin {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Message",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Message title"
+    },
+    "body": {
+      "type": "string",
+      "description": "Message content"
+    },
+    "target": {
+      "type": "string",
+      "enum": [
+        "all",
+        "staff",
+        "students",
+        "parents"
+      ],
+      "description": "Who receives the message"
+    },
+    "sent_by": {
+      "type": "string",
+      "description": "Sender full_name"
+    }
+  },
+  "required": [
+    "title",
+    "body",
+    "target",
+    "sent_by"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

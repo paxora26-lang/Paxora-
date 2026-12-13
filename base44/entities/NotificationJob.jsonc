@@ -1,0 +1,129 @@
+{
+  "name": "NotificationJob",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID \u2014 tenant isolation key. Every notification is locked to one school."
+    },
+    "school_identifier": {
+      "type": "string",
+      "description": "School short identifier (e.g. ACHS) \u2014 denormalized so the school's dedicated SuperAgent can filter pending jobs by its known identifier without resolving the internal school_id UUID."
+    },
+    "branch_id": {
+      "type": "string",
+      "description": "Optional branch scope"
+    },
+    "notification_type": {
+      "type": "string",
+      "enum": [
+        "fee_reminder",
+        "attendance_alert",
+        "result_notification",
+        "library_reminder",
+        "birthday_message",
+        "behaviour_alert",
+        "inventory_alert",
+        "subscription_reminder",
+        "general_message"
+      ],
+      "description": "Type of notification"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "email",
+        "sms",
+        "whatsapp"
+      ],
+      "default": "email",
+      "description": "Delivery channel"
+    },
+    "recipient": {
+      "type": "string",
+      "description": "Email address or phone number"
+    },
+    "recipient_name": {
+      "type": "string",
+      "description": "Recipient display name"
+    },
+    "recipient_role": {
+      "type": "string",
+      "enum": [
+        "parent",
+        "staff",
+        "student",
+        "admin"
+      ],
+      "description": "Recipient role"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Message subject (for email)"
+    },
+    "body": {
+      "type": "string",
+      "description": "Message body content"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "sending",
+        "delivered",
+        "failed",
+        "retrying"
+      ],
+      "default": "pending",
+      "description": "Current delivery status. pending = queued for the school's SuperAgent; the SuperAgent sets sending/delivered/failed."
+    },
+    "priority": {
+      "type": "number",
+      "default": 5,
+      "description": "Priority 1 (highest) to 10 (lowest)"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the notification should be sent"
+    },
+    "sent_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the notification was sent"
+    },
+    "retry_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of retry attempts"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error details if delivery failed"
+    },
+    "related_job_id": {
+      "type": "string",
+      "description": "Reference to the AIJob.id that created this notification"
+    }
+  },
+  "required": [
+    "school_id",
+    "notification_type",
+    "channel",
+    "recipient"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

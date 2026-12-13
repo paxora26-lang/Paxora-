@@ -1,0 +1,77 @@
+{
+  "name": "SchoolAIStatus",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID \u2014 tenant isolation key"
+    },
+    "school_identifier": {
+      "type": "string",
+      "description": "School short identifier \u2014 denormalized for display"
+    },
+    "school_name": {
+      "type": "string",
+      "description": "School name \u2014 denormalized for display"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "online",
+        "offline",
+        "sleeping",
+        "running",
+        "paused",
+        "disabled"
+      ],
+      "default": "offline",
+      "description": "Current AI agent operational status"
+    },
+    "last_successful_scan": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the last successful scan"
+    },
+    "last_failed_scan": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the last failed scan"
+    },
+    "failure_reason": {
+      "type": "string",
+      "description": "Reason for the last scan failure"
+    },
+    "total_jobs_completed": {
+      "type": "number",
+      "default": 0,
+      "description": "Cumulative count of completed AI jobs"
+    },
+    "total_jobs_failed": {
+      "type": "number",
+      "default": 0,
+      "description": "Cumulative count of failed AI jobs"
+    },
+    "average_scan_duration": {
+      "type": "number",
+      "default": 0,
+      "description": "Average scan duration in seconds"
+    }
+  },
+  "required": [
+    "school_id"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

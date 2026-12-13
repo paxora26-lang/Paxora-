@@ -1,0 +1,70 @@
+{
+  "name": "ParentNotification",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "student_id": {
+      "type": "string",
+      "description": "Reference to Student.id"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "attendance",
+        "payment_reminder",
+        "result_uploaded"
+      ],
+      "description": "Type of notification event"
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the event (used for dedup: one per student per event per date)"
+    },
+    "event_ref_id": {
+      "type": "string",
+      "description": "Optional reference ID (e.g. score_id, payment_id) for finer dedup"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "Reference to Parent.id who was notified"
+    },
+    "message_sent": {
+      "type": "string",
+      "description": "The actual message text sent"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "email",
+        "sms",
+        "whatsapp",
+        "in_app"
+      ],
+      "default": "in_app",
+      "description": "Channel used to deliver the notification"
+    }
+  },
+  "required": [
+    "student_id",
+    "event_type",
+    "event_date"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

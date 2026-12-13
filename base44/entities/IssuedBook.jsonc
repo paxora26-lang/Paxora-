@@ -1,0 +1,90 @@
+{
+  "name": "IssuedBook",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "book_id": {
+      "type": "string",
+      "description": "Reference to LibraryBook.id"
+    },
+    "book_title": {
+      "type": "string",
+      "description": "Denormalized book title"
+    },
+    "student_id": {
+      "type": "string",
+      "description": "Reference to Student.id"
+    },
+    "student_name": {
+      "type": "string",
+      "description": "Denormalized student name"
+    },
+    "admission_number": {
+      "type": "string",
+      "description": "Student admission number"
+    },
+    "issued_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date book was issued"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Return due date"
+    },
+    "returned_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Actual return date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "issued",
+        "returned",
+        "overdue"
+      ],
+      "default": "issued"
+    },
+    "issued_by": {
+      "type": "string",
+      "description": "Staff/admin name who issued"
+    },
+    "issued_by_id": {
+      "type": "string",
+      "description": "User ID (SchoolUser.id) of the staff/admin who issued the book. Used for return authorization \u2014 only the issuer or an admin can return."
+    },
+    "issued_by_role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "staff"
+      ],
+      "description": "Role of the issuer at the time of issue. Admins can return any book; staff can only return books they issued."
+    }
+  },
+  "required": [
+    "book_id",
+    "book_title",
+    "student_name",
+    "issued_date"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

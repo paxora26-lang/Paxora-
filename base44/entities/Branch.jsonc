@@ -1,0 +1,70 @@
+{
+  "name": "Branch",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "branch_name": {
+      "type": "string",
+      "description": "Branch name e.g. Overcomers Branch A"
+    },
+    "branch_identifier": {
+      "type": "string",
+      "description": "Short unique identifier for this branch within the school e.g. PHOBA"
+    },
+    "sections": {
+      "type": "array",
+      "description": "Section names within this branch (e.g. ['A', 'B', 'C']). Used in admission numbers: PHSLAGOS/A01/2025. Configured by Superadmin only.",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "email": {
+      "type": "string",
+      "description": "Branch contact email (optional)"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Branch contact phone (optional)"
+    },
+    "address": {
+      "type": "string",
+      "description": "Branch physical address (optional)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active",
+      "description": "Branch status"
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false,
+      "description": "True for the hidden Main branch auto-created for schools without branches"
+    }
+  },
+  "required": [
+    "branch_name",
+    "branch_identifier"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

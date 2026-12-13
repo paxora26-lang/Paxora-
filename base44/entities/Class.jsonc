@@ -1,0 +1,53 @@
+{
+  "name": "Class",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Class name e.g. Grade 9"
+    },
+    "section_letter": {
+      "type": "string",
+      "description": "Class section letter e.g. A, B, C"
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "Primary",
+        "Junior Secondary",
+        "Senior Secondary"
+      ],
+      "description": "Which section this class belongs to"
+    },
+    "branch_id": {
+      "type": "string",
+      "description": "Reference to Branch.id \u2014 the branch this class belongs to"
+    },
+    "class_teacher_id": {
+      "type": "string",
+      "description": "Reference to StaffMember.id"
+    }
+  },
+  "required": [
+    "name",
+    "section"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

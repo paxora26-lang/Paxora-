@@ -1,0 +1,131 @@
+{
+  "name": "SchoolUser",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "login_id": {
+      "type": "string",
+      "description": "Login identifier - email for admin/staff/parent, admission number for students. Globally unique across all schools."
+    },
+    "password": {
+      "type": "string",
+      "description": "User password (bcrypt hashed via authSecurity backend function)"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "staff",
+        "student",
+        "parent"
+      ],
+      "description": "Base role in the system (determines which portal/layout the user sees)"
+    },
+    "staff_role": {
+      "type": "string",
+      "enum": [
+        "teacher",
+        "vice_admin",
+        "class_teacher",
+        "subject_teacher",
+        "account_officer",
+        "receptionist",
+        "librarian",
+        "inventory_officer"
+      ],
+      "description": "Staff sub-role for fine-grained permissions. For role=admin with staff_role=vice_admin, restricts settings access. For role=staff, controls which staff portal menu items are visible."
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Full name of the user"
+    },
+    "account_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "suspended",
+        "disabled"
+      ],
+      "default": "active",
+      "description": "Account access status. active = normal access, inactive = dormant but not blocked, suspended = temporary block, disabled = full block"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "none",
+        "plan_a",
+        "plan_b"
+      ],
+      "default": "none",
+      "description": "Subscription plan. Set on the school's ADMIN user by the platform owner; applies school-wide. plan_a = restricted features, plan_b = full features. Limits are individually configurable via max_students/max_staff/max_parents/max_branches."
+    },
+    "plan_start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the plan started (used to compute expiry). Set by the platform owner on the admin user."
+    },
+    "plan_expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO datetime when the plan expires."
+    },
+    "auto_deactivated": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the portal was auto-deactivated on plan expiry. Reset to false (by the platform owner) when a new expiry window is set."
+    },
+    "has_branches": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this school has multi-branch enabled. Set on the admin user; applies school-wide."
+    },
+    "school_identifier": {
+      "type": "string",
+      "description": "The school's short identifier (e.g. ACHS). Set on the admin user; used for admission number prefixes."
+    },
+    "max_students": {
+      "type": "number",
+      "default": 500,
+      "description": "Maximum number of students allowed. Set by the platform owner; enforced on every student creation."
+    },
+    "max_staff": {
+      "type": "number",
+      "default": 50,
+      "description": "Maximum number of staff allowed. Set by the platform owner; enforced on every staff creation."
+    },
+    "max_parents": {
+      "type": "number",
+      "default": 1000,
+      "description": "Maximum number of parents allowed. Set by the platform owner; enforced on every parent creation."
+    },
+    "max_branches": {
+      "type": "number",
+      "default": 1,
+      "description": "Maximum number of branches allowed. Set by the platform owner; enforced on every branch creation."
+    }
+  },
+  "required": [
+    "login_id",
+    "password",
+    "role",
+    "full_name"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

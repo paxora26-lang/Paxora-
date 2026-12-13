@@ -1,0 +1,14 @@
+{
+  "name": "supabaseKeepAlive",
+  "entry": "entry.ts",
+  "automations": [
+    {
+      "type": "scheduled",
+      "name": "keep_alive_every_6_days",
+      "schedule_mode": "recurring",
+      "schedule_type": "simple",
+      "repeat_unit": "minutes",
+      "repeat_interval": 8640
+    }
+  ]
+}

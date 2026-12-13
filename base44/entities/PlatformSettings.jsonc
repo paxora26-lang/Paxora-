@@ -1,0 +1,94 @@
+{
+  "name": "PlatformSettings",
+  "type": "object",
+  "properties": {
+    "platform_name": {
+      "type": "string",
+      "default": "School Management System",
+      "description": "Display name of the platform"
+    },
+    "platform_logo": {
+      "type": "string",
+      "description": "URL to the platform logo image"
+    },
+    "support_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Platform support email address"
+    },
+    "support_phone": {
+      "type": "string",
+      "description": "Platform support phone number"
+    },
+    "default_timezone": {
+      "type": "string",
+      "default": "Africa/Lagos",
+      "description": "Default timezone for the platform"
+    },
+    "default_currency": {
+      "type": "string",
+      "default": "NGN",
+      "description": "Default currency code (ISO 4217)"
+    },
+    "default_currency_symbol": {
+      "type": "string",
+      "default": "\u20a6",
+      "description": "Default currency symbol"
+    },
+    "maintenance_mode": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, non-superadmin users see a maintenance screen"
+    },
+    "announcement_text": {
+      "type": "string",
+      "description": "System-wide announcement banner text"
+    },
+    "announcement_active": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the announcement banner is visible"
+    },
+    "announcement_type": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "success",
+        "error"
+      ],
+      "default": "info",
+      "description": "Visual style of the announcement banner"
+    },
+    "email_from_name": {
+      "type": "string",
+      "description": "From name for outgoing platform emails"
+    },
+    "sms_cost_per_message": {
+      "type": "number",
+      "default": 6,
+      "description": "Amount in the default currency deducted from a school's SMS credit balance for every SMS successfully sent by its SuperAgent. Editable anytime \u2014 applies to the next sender run."
+    }
+  },
+  "required": [
+    "platform_name"
+  ],
+  "rls": {
+    "read": null,
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

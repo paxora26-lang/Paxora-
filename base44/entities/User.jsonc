@@ -1,0 +1,22 @@
+{
+  "properties": {
+    "role": {
+      "type": "string",
+      "description": "The role of the user in the app",
+      "enum": [
+        "admin",
+        "superadmin",
+        "user"
+      ]
+    },
+    "school_id": {
+      "type": "string",
+      "description": "School ID stamped on login via base44.auth.updateMe(). Used by RLS rules on school-scoped entities to enforce tenant isolation at the server level."
+    }
+  },
+  "required": [
+    "role"
+  ],
+  "name": "User",
+  "type": "object"
+}

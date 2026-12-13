@@ -1,0 +1,4 @@
+{
+  "name": "gmailSender",
+  "entry": "entry.ts"
+}

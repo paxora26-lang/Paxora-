@@ -1,0 +1,88 @@
+{
+  "name": "Score",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "branch_id": {
+      "type": "string",
+      "description": "Branch ID (auto-injected by the data proxy for branch-scoped isolation)"
+    },
+    "student_id": {
+      "type": "string",
+      "description": "Reference to Student.id"
+    },
+    "subject_id": {
+      "type": "string",
+      "description": "Reference to Subject.id"
+    },
+    "class_id": {
+      "type": "string",
+      "description": "Reference to Class.id"
+    },
+    "session": {
+      "type": "string",
+      "description": "Academic session e.g. 2024/2025"
+    },
+    "term": {
+      "type": "string",
+      "enum": [
+        "First Term",
+        "Second Term",
+        "Third Term"
+      ],
+      "description": "Academic term"
+    },
+    "test1": {
+      "type": "number",
+      "description": "First test score"
+    },
+    "test2": {
+      "type": "number",
+      "description": "Second test score"
+    },
+    "assignment": {
+      "type": "number",
+      "description": "Assignment score"
+    },
+    "exam": {
+      "type": "number",
+      "description": "Exam score"
+    },
+    "total": {
+      "type": "number",
+      "description": "Auto-calculated total"
+    },
+    "grade": {
+      "type": "string",
+      "description": "Letter grade"
+    },
+    "remark": {
+      "type": "string",
+      "description": "Staff remark"
+    }
+  },
+  "required": [
+    "student_id",
+    "subject_id",
+    "class_id",
+    "session",
+    "term"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "SubscriptionAuditLog",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "Reference to School.id"
+    },
+    "school_name": {
+      "type": "string",
+      "description": "School name at time of action (denormalized)"
+    },
+    "school_identifier": {
+      "type": "string",
+      "description": "School identifier (denormalized)"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "school_created",
+        "plan_changed",
+        "limits_changed",
+        "subscription_updated",
+        "status_changed",
+        "feature_config_changed"
+      ],
+      "description": "Type of subscription-related action"
+    },
+    "changes": {
+      "type": "array",
+      "description": "List of field-level changes [{field, old_value, new_value}]",
+      "items": {
+        "type": "object"
+      }
+    },
+    "previous_plan": {
+      "type": "string",
+      "description": "Plan before the change"
+    },
+    "new_plan": {
+      "type": "string",
+      "description": "Plan after the change"
+    },
+    "previous_limits": {
+      "type": "object",
+      "description": "Limits before the change {max_students, max_staff, max_parents, max_branches}"
+    },
+    "new_limits": {
+      "type": "object",
+      "description": "Limits after the change {max_students, max_staff, max_parents, max_branches}"
+    },
+    "previous_expiry": {
+      "type": "string",
+      "description": "Previous subscription expiry date"
+    },
+    "new_expiry": {
+      "type": "string",
+      "description": "New subscription expiry date"
+    },
+    "superadmin_name": {
+      "type": "string",
+      "description": "Name of the super admin who made the change"
+    },
+    "superadmin_id": {
+      "type": "string",
+      "description": "Base44 User ID of the super admin"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes about the change"
+    }
+  },
+  "required": [
+    "school_id",
+    "action"
+  ],
+  "rls": {
+    "create": null,
+    "read": null,
+    "update": null,
+    "delete": null
+  }
+}

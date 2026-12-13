@@ -1,0 +1,97 @@
+{
+  "name": "BonusRequest",
+  "type": "object",
+  "properties": {
+    "school_id": {
+      "type": "string",
+      "description": "School ID (auto-injected by the data proxy for multi-tenant isolation)"
+    },
+    "staff_user_id": {
+      "type": "string",
+      "description": "SchoolUser.id of the teacher"
+    },
+    "staff_name": {
+      "type": "string",
+      "description": "Teacher full name"
+    },
+    "staff_id": {
+      "type": "string",
+      "description": "Staff ID / login identifier"
+    },
+    "department": {
+      "type": "string",
+      "description": "Teacher department name"
+    },
+    "month_key": {
+      "type": "string",
+      "description": "Month key YYYY-MM"
+    },
+    "bonus_amount": {
+      "type": "number",
+      "description": "Bonus amount requested"
+    },
+    "total_points": {
+      "type": "number",
+      "description": "Total points for the month at time of request"
+    },
+    "bank_name": {
+      "type": "string",
+      "description": "Bank name"
+    },
+    "account_number": {
+      "type": "string",
+      "description": "Bank account number"
+    },
+    "account_name": {
+      "type": "string",
+      "description": "Bank account name"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "paid"
+      ],
+      "default": "pending",
+      "description": "Current status of the bonus request"
+    },
+    "request_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the request was submitted"
+    },
+    "reference_number": {
+      "type": "string",
+      "description": "Payment reference number (set when paid)"
+    },
+    "paid_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When payment was marked as paid"
+    },
+    "admin_note": {
+      "type": "string",
+      "description": "Note from admin on approval/rejection"
+    }
+  },
+  "required": [
+    "staff_user_id",
+    "month_key"
+  ],
+  "rls": {
+    "read": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "create": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "update": {
+      "data.school_id": "{{user.data.school_id}}"
+    },
+    "delete": {
+      "data.school_id": "{{user.data.school_id}}"
+    }
+  }
+}
