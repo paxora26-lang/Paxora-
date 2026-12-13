@@ -7,6 +7,7 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     autoRefreshToken: true,
     detectSessionInUrl: true,
   },
+  realtime: { enabled: false },
 });
 
 const TOKEN_STORAGE_KEY = 'paxora_auth_token';
