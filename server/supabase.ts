@@ -20,7 +20,8 @@ let cachedAdminClient: SupabaseClient | null = null;
 export function createSupabaseAnonClient(): SupabaseClient {
   if (!cachedAnonClient) {
     cachedAnonClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: { autoRefreshToken: false, persistSession: false },
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+      realtime: { enabled: false },
     });
   }
   return cachedAnonClient;
@@ -30,7 +31,8 @@ export function createSupabaseAdminClient(): SupabaseClient | null {
   if (!isServiceRoleConfigured()) return null;
   if (!cachedAdminClient) {
     cachedAdminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
-      auth: { autoRefreshToken: false, persistSession: false },
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+      realtime: { enabled: false },
     });
   }
   return cachedAdminClient;
